@@ -2,18 +2,19 @@
 @{
     Layout = "_AppLayout";
     ViewData["Title"] = "Accessibility Settings";
+    ViewData["UsePurpleTheme"] = true;
 }
 
-<div class="mb-4">
+<div class="hero-greeting-banner mb-4 p-4">
     <div class="d-flex align-items-center gap-3">
-        <div class="brush-blob brush-blob-sage" style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;">
-            <div style="width: 44px; height: 44px;">
+        <div class="brush-blob brush-blob-sage" style="width: 58px; height: 58px;">
+            <div style="width: 46px; height: 46px;">
                 @await Html.PartialAsync("_Avatar", "Lumo")
             </div>
         </div>
         <div>
-            <h1 class="h2 fw-black mb-1 font-headline">Accessibility <span class="retro-accent">controls</span></h1>
-            <p class="text-muted mb-0 fw-semibold" style="font-size: 1rem;">Changes are saved to your profile and apply across every device</p>
+            <h1 class="h2 fw-bold mb-1 font-headline">Accessibility <span class="retro-accent">controls</span></h1>
+            <p class="text-muted mb-0 fw-semibold" style="font-size: 0.96rem;">Changes are saved to your profile and apply across every device</p>
         </div>
     </div>
 </div>
@@ -30,9 +31,12 @@
         <!-- Settings Controls -->
         <div class="col-lg-7">
             <!-- Reading Settings -->
-            <div class="retro-card mb-4" style="background: var(--paper-card);">
-                <h2 class="h5 fw-black mb-4 pb-2 font-headline" style="border-bottom: 3px solid var(--ink);">
-                    <i class="bi bi-type me-2" aria-hidden="true"></i> Reading & Typography
+            <div class="retro-card mb-4">
+                <h2 class="h5 fw-bold mb-4 pb-3 font-headline d-flex align-items-center gap-2" style="border-bottom: 1px solid #EFE2D2;">
+                    <span class="soft-icon-tile soft-icon-violet" style="width: 34px; height: 34px; border-radius: 10px; font-size: 1rem;">
+                        <i class="bi bi-type" aria-hidden="true"></i>
+                    </span>
+                    Reading & Typography
                 </h2>
 
                 <!-- Text Size -->
@@ -40,8 +44,8 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="fw-bold" for="font-size-slider">Text size · <span id="label-font-size" class="pill-chip pill-chip-mustard">@Model.FontSize%</span></label>
                     </div>
-                    <input type="range" class="form-range" id="font-size-slider" min="100" max="160" step="10" value="@Model.FontSize" oninput="updateFontSize(this.value)" style="accent-color: var(--rust);" />
-                    <div class="d-flex justify-content-between text-muted fw-bold" style="font-size: 0.8rem;">
+                    <input type="range" class="form-range" id="font-size-slider" min="100" max="160" step="10" value="@Model.FontSize" oninput="updateFontSize(this.value)" style="accent-color: #F95D14;" />
+                    <div class="d-flex justify-content-between text-muted fw-semibold" style="font-size: 0.8rem;">
                         <span>100% (Default)</span>
                         <span>120%</span>
                         <span>140%</span>
@@ -54,7 +58,7 @@
                     <label class="fw-bold d-block mb-2">Typeface</label>
                     <div class="d-flex flex-wrap gap-2" role="group" aria-label="Typeface selection">
                         <button type="button" class="btn-retro-secondary fw-bold @(Model.Typeface == "default" ? "btn-retro-mustard" : "")" id="btn-font-default" onclick="updateTypeface('default')">
-                            Default (Playfair & DM Sans)
+                            Default (Plus Jakarta & DM Sans)
                         </button>
                         <button type="button" class="btn-retro-secondary fw-bold @(Model.Typeface == "dyslexia" ? "btn-retro-mustard" : "")" id="btn-font-dyslexia" onclick="updateTypeface('dyslexia')" style="font-family: 'Lexend', sans-serif;">
                             Dyslexia-friendly (Lexend)
@@ -83,9 +87,12 @@
             </div>
 
             <!-- Display and Motion Settings -->
-            <div class="retro-card mb-4" style="background: var(--paper-card);">
-                <h2 class="h5 fw-black mb-4 pb-2 font-headline" style="border-bottom: 3px solid var(--ink);">
-                    <i class="bi bi-palette me-2" aria-hidden="true"></i> Display & Motion
+            <div class="retro-card mb-4">
+                <h2 class="h5 fw-bold mb-4 pb-3 font-headline d-flex align-items-center gap-2" style="border-bottom: 1px solid #EFE2D2;">
+                    <span class="soft-icon-tile soft-icon-orange" style="width: 34px; height: 34px; border-radius: 10px; font-size: 1rem;">
+                        <i class="bi bi-palette" aria-hidden="true"></i>
+                    </span>
+                    Display & Motion
                 </h2>
 
                 <!-- Theme Selection -->
@@ -93,10 +100,13 @@
                     <label class="fw-bold d-block mb-2">Theme</label>
                     <div class="d-flex flex-wrap gap-2" role="group" aria-label="Theme selection">
                         <button type="button" class="btn-retro-secondary fw-bold @(Model.Theme == "paper" ? "btn-retro-mustard" : "")" id="btn-theme-paper" onclick="updateTheme('paper')">
-                            Paper Warm (#FAF4EA)
+                            Warm Sunny
+                        </button>
+                        <button type="button" class="btn-retro-secondary fw-bold @(Model.Theme == "violet" ? "btn-retro-mustard" : "")" id="btn-theme-violet" onclick="updateTheme('violet')">
+                            Royal Purple
                         </button>
                         <button type="button" class="btn-retro-secondary fw-bold @(Model.Theme == "light" ? "btn-retro-mustard" : "")" id="btn-theme-light" onclick="updateTheme('light')">
-                            Light
+                            Crisp Light
                         </button>
                         <button type="button" class="btn-retro-secondary fw-bold @(Model.Theme == "high-contrast" ? "btn-retro-mustard" : "")" id="btn-theme-high" onclick="updateTheme('high-contrast')">
                             High Contrast (#000 & Gold)
@@ -106,33 +116,33 @@
 
                 <!-- Toggles -->
                 <div class="d-flex flex-column gap-3">
-                    <div class="d-flex align-items-center justify-content-between p-2" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px;">
+                    <div class="d-flex align-items-center justify-content-between p-3" style="background: #FFFDFB; border: 1px solid #EFE2D2; border-radius: 16px;">
                         <div>
                             <label asp-for="ReduceMotion" class="fw-bold d-block">Reduce motion</label>
                             <small class="text-muted fw-semibold">Disable smooth transitions and animated indicators</small>
                         </div>
                         <div class="form-check form-switch fs-4">
-                            <input asp-for="ReduceMotion" class="form-check-input" role="switch" style="cursor: pointer; accent-color: var(--rust);" />
+                            <input asp-for="ReduceMotion" class="form-check-input" role="switch" style="cursor: pointer; accent-color: #F95D14;" />
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center justify-content-between p-2" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px;">
+                    <div class="d-flex align-items-center justify-content-between p-3" style="background: #FFFDFB; border: 1px solid #EFE2D2; border-radius: 16px;">
                         <div>
                             <label asp-for="VisibleFocus" class="fw-bold d-block">Visible focus outlines</label>
                             <small class="text-muted fw-semibold">Enhance keyboard navigation with a bold 3px focus ring</small>
                         </div>
                         <div class="form-check form-switch fs-4">
-                            <input asp-for="VisibleFocus" class="form-check-input" role="switch" checked style="cursor: pointer; accent-color: var(--rust);" />
+                            <input asp-for="VisibleFocus" class="form-check-input" role="switch" checked style="cursor: pointer; accent-color: #F95D14;" />
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center justify-content-between p-2" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px;">
+                    <div class="d-flex align-items-center justify-content-between p-3" style="background: #FFFDFB; border: 1px solid #EFE2D2; border-radius: 16px;">
                         <div>
                             <label asp-for="UnderlineLinks" class="fw-bold d-block">Underline links</label>
                             <small class="text-muted fw-semibold">Ensure interactive links are identified by underline as well as color</small>
                         </div>
                         <div class="form-check form-switch fs-4">
-                            <input asp-for="UnderlineLinks" class="form-check-input" role="switch" style="cursor: pointer; accent-color: var(--rust);" onchange="toggleUnderlineLinks(this.checked)" />
+                            <input asp-for="UnderlineLinks" class="form-check-input" role="switch" style="cursor: pointer; accent-color: #F95D14;" onchange="toggleUnderlineLinks(this.checked)" />
                         </div>
                     </div>
                 </div>
@@ -145,17 +155,17 @@
 
         <!-- Live Preview Panel -->
         <div class="col-lg-5">
-            <div class="retro-card sticky-top" style="top: 24px; background: var(--paper-card);">
-                <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 3px solid var(--ink);">
-                    <h2 class="h5 fw-black mb-0 font-headline">Live preview</h2>
+            <div class="retro-card sticky-top mb-0" style="top: 86px;">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+                    <h2 class="h5 fw-bold mb-0 font-headline">Live preview</h2>
                     <span class="pill-chip pill-chip-mustard">Real-time</span>
                 </div>
 
-                <div id="live-preview-box" class="p-4" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); min-height: 200px;">
+                <div id="live-preview-box" class="p-4" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 18px; min-height: 200px;">
                     <div class="d-flex align-items-center gap-2 mb-2">
                         <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.72rem;">Preview</span>
                     </div>
-                    <h3 class="h5 fw-black mb-3 font-headline">Inclusive Education</h3>
+                    <h3 class="h5 fw-bold mb-3 font-headline">Inclusive Education</h3>
                     <p id="live-preview-text" class="mb-3" style="font-size: 1.15rem; line-height: @Model.LineSpacing;">
                         Every learner deserves materials that are clear, readable and comfortable.
                     </p>
@@ -167,7 +177,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 p-3" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px;">
+                <div class="mt-4 p-3" style="background: #FFFDFB; border: 1px solid #EFE2D2; border-radius: 16px;">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <i class="bi bi-cloud-check-fill text-success" aria-hidden="true"></i>
                         <span class="fw-bold" style="font-size: 0.88rem;">Device Synchronization</span>
@@ -219,10 +229,11 @@
         function updateTheme(theme) {
             document.getElementById('input-theme').value = theme;
             document.getElementById('btn-theme-paper').classList.toggle('btn-retro-mustard', theme === 'paper');
+            document.getElementById('btn-theme-violet').classList.toggle('btn-retro-mustard', theme === 'violet');
             document.getElementById('btn-theme-light').classList.toggle('btn-retro-mustard', theme === 'light');
             document.getElementById('btn-theme-high').classList.toggle('btn-retro-mustard', theme === 'high-contrast');
 
-            document.body.classList.remove('theme-paper', 'theme-light', 'theme-dark', 'theme-high-contrast');
+            document.body.classList.remove('theme-paper', 'theme-violet', 'theme-light', 'theme-dark', 'theme-high-contrast');
             document.body.classList.add('theme-' + theme);
 
             const preview = document.getElementById('live-preview-box');
@@ -230,14 +241,18 @@
                 preview.style.background = '#000';
                 preview.style.color = '#FFF';
                 preview.style.borderColor = '#FFD700';
+            } else if (theme === 'violet') {
+                preview.style.background = '#F6F1FF';
+                preview.style.color = 'var(--ink)';
+                preview.style.borderColor = '#D8C4FD';
             } else if (theme === 'light') {
                 preview.style.background = '#FFF';
                 preview.style.color = '#111';
-                preview.style.borderColor = '#111';
+                preview.style.borderColor = '#DDD';
             } else {
-                preview.style.background = 'var(--paper)';
+                preview.style.background = '#FFF9F0';
                 preview.style.color = 'var(--ink)';
-                preview.style.borderColor = 'var(--ink)';
+                preview.style.borderColor = '#F2E2CE';
             }
 
             localStorage.setItem('accessed_theme', theme);

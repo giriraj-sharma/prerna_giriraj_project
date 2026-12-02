@@ -4,88 +4,175 @@
     ViewData["Title"] = "Student Dashboard";
 }
 
-<!-- Welcome Header with Fluffy Avatar Guide -->
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 p-4 retro-card" style="background: var(--paper-card);">
-    <div class="d-flex align-items-center gap-3">
-        <div class="brush-blob brush-blob-mustard" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <div style="width: 56px; height: 56px;">
-                @await Html.PartialAsync("_Avatar", "Dot")
-            </div>
-        </div>
-        <div>
-            <span class="pill-chip pill-chip-teal mb-1"><i class="bi bi-stars"></i> Workspace Ready</span>
-            <h1 class="h2 fw-black mb-1 font-headline" style="color: var(--ink);">Good morning, @Model.StudentName!</h1>
-            <p class="text-muted mb-0 fw-semibold" style="font-size: 0.95rem;">@Model.TermInfo</p>
-        </div>
-    </div>
-    <div class="d-flex align-items-center gap-2">
-        <a asp-controller="Resources" asp-action="Index" class="btn-retro-secondary text-decoration-none">
-            <i class="bi bi-search" aria-hidden="true"></i> Browse library
-        </a>
-        <a asp-controller="Support" asp-action="Index" class="btn-retro-primary text-decoration-none">
-            <i class="bi bi-plus-circle" aria-hidden="true"></i> Report barrier
-        </a>
-    </div>
-</div>
-
-<!-- 4 Stat Cards Row using _StatCard partial -->
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        @await Html.PartialAsync("_StatCard", ("Courses", Model.EnrolledCoursesCount.ToString(), "Active learning", "bi-mortarboard", "rust"))
-    </div>
-    <div class="col-6 col-lg-3">
-        @await Html.PartialAsync("_StatCard", ("Resources", Model.AccessibleResourcesCount.ToString(), "Multi-format", "bi-collection-play", "teal"))
-    </div>
-    <div class="col-6 col-lg-3">
-        @await Html.PartialAsync("_StatCard", ("Streak", Model.ReadingStreak.ToString() + " days", "Keep going!", "bi-fire", "mustard"))
-    </div>
-    <div class="col-6 col-lg-3">
-        @await Html.PartialAsync("_StatCard", ("Support", Model.OpenTicketsCount.ToString(), "Resolved < 72h", "bi-shield-check", "sage"))
-    </div>
-</div>
-
-<div class="row g-4">
-    <!-- Left Column: Continue Learning & Schedule -->
-    <div class="col-lg-8">
-        <!-- Continue Learning Section -->
-        <div class="retro-card mb-4">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <h2 class="h4 fw-black mb-0 font-headline">Continue <span class="retro-accent">learning</span></h2>
-                <a asp-controller="Resources" asp-action="Index" class="fw-bold text-decoration-none" style="color: var(--rust); font-size: 0.9rem;">View all</a>
+<!-- Hero Greeting + Unified 4-Metric Bar -->
+<section class="hero-greeting-banner" aria-label="Welcome and study overview">
+    <div class="row align-items-center g-4">
+        <!-- Left: Greeting + Warm Learner Illustration -->
+        <div class="col-xl-5 d-flex align-items-center justify-content-between gap-3">
+            <div>
+                <h1 class="h2 fw-bold mb-1 font-headline" style="color: var(--ink);">
+                    Good morning,<br />
+                    <span class="retro-accent" style="font-size: 1.35em;">@Model.StudentName!</span>
+                </h1>
+                <p class="text-muted mb-3 fw-semibold" style="font-size: 0.94rem;">@Model.TermInfo · Keep learning, keep growing!</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Resources" asp-action="Index" class="btn-retro-secondary py-1 px-3" style="font-size: 0.84rem; min-height: 38px;">
+                        <i class="bi bi-search" aria-hidden="true"></i> Browse library
+                    </a>
+                    <a asp-controller="Support" asp-action="Index" class="btn-retro-primary py-1 px-3" style="font-size: 0.84rem; min-height: 38px;">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i> Report barrier
+                    </a>
+                </div>
             </div>
 
-            <!-- Primary Highlight Item: Linked Lists -->
-            <div class="p-3 mb-3" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div>
-                        <span class="pill-chip pill-chip-mustard mb-1" style="font-size: 0.75rem;">68% Completed</span>
-                        <h3 class="h5 fw-black mb-1 font-headline">Data Structures: Linked Lists</h3>
-                        <p class="text-muted mb-0 fw-semibold" style="font-size: 0.85rem;">Module 3 · Audio + large print available</p>
+            <!-- Decorative Warm Learner & Floating Books SVG -->
+            <div class="d-none d-md-block flex-shrink-0" aria-hidden="true">
+                <svg viewBox="0 0 150 130" width="136" height="118" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="78" cy="64" r="50" fill="#FFE8C8" opacity="0.7" />
+                    <!-- Floating Book Left -->
+                    <rect x="12" y="34" width="24" height="18" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" transform="rotate(-14 24 43)" />
+                    <!-- Graduation Cap Top -->
+                    <polygon points="104,18 128,26 104,34 80,26" fill="#374151" />
+                    <path d="M90 29 L90 36 Q104 41 118 36 L118 29" fill="#1F2937" />
+                    <!-- Learner Head & Hoodie -->
+                    <circle cx="76" cy="46" r="15" fill="#FDBA74" />
+                    <path d="M62 42 Q76 26 90 42 Q88 30 76 29 Q64 30 62 42 Z" fill="#241C2E" />
+                    <circle cx="71" cy="46" r="2" fill="#241C2E" />
+                    <circle cx="81" cy="46" r="2" fill="#241C2E" />
+                    <path d="M72 52 Q76 55 80 52" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <!-- Golden Hoodie -->
+                    <path d="M54 88 C54 66, 98 66, 98 88 Z" fill="#FBBF24" />
+                    <!-- Crossed Legs -->
+                    <ellipse cx="76" cy="96" rx="34" ry="12" fill="#1D4ED8" />
+                    <!-- Laptop -->
+                    <rect x="58" y="70" width="38" height="24" rx="5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5" />
+                    <circle cx="77" cy="82" r="5" fill="#F95D14" />
+                    <!-- Lightbulb accent -->
+                    <circle cx="122" cy="52" r="9" fill="#FDE047" />
+                    <rect x="119" y="61" width="6" height="4" rx="1.5" fill="#94A3B8" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Right: Unified 4-Stat White Card -->
+        <div class="col-xl-7">
+            <div class="unified-metrics-bar">
+                <div class="row g-2 text-center align-items-center">
+                    <div class="col-6 col-sm-3 unified-metric-cell py-2">
+                        <div class="soft-icon-tile soft-icon-orange mx-auto mb-2" style="width: 42px; height: 42px; font-size: 1.15rem;">
+                            <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+                        </div>
+                        <div class="font-headline fs-4 fw-bold" style="color: var(--ink);">@Model.EnrolledCoursesCount</div>
+                        <div class="text-muted fw-semibold" style="font-size: 0.78rem;">Active Courses</div>
+                    </div>
+                    <div class="col-6 col-sm-3 unified-metric-cell py-2">
+                        <div class="soft-icon-tile soft-icon-violet mx-auto mb-2" style="width: 42px; height: 42px; font-size: 1.15rem;">
+                            <i class="bi bi-book-half" aria-hidden="true"></i>
+                        </div>
+                        <div class="font-headline fs-4 fw-bold" style="color: var(--ink);">@Model.AccessibleResourcesCount</div>
+                        <div class="text-muted fw-semibold" style="font-size: 0.78rem;">Multi-format</div>
+                    </div>
+                    <div class="col-6 col-sm-3 unified-metric-cell py-2">
+                        <div class="soft-icon-tile soft-icon-emerald mx-auto mb-2" style="width: 42px; height: 42px; font-size: 1.15rem;">
+                            <i class="bi bi-fire" aria-hidden="true"></i>
+                        </div>
+                        <div class="font-headline fs-4 fw-bold" style="color: var(--ink);">@Model.ReadingStreak Days</div>
+                        <div class="text-muted fw-semibold" style="font-size: 0.78rem;">Streak <i class="bi bi-graph-up-arrow text-success"></i></div>
+                    </div>
+                    <div class="col-6 col-sm-3 unified-metric-cell py-2">
+                        <div class="soft-icon-tile soft-icon-blue mx-auto mb-2" style="width: 42px; height: 42px; font-size: 1.15rem;">
+                            <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+                        </div>
+                        <div class="font-headline fs-4 fw-bold" style="color: var(--ink);">@Model.OpenTicketsCount</div>
+                        <div class="text-muted fw-semibold" style="font-size: 0.78rem;">Open Support (72h)</div>
                     </div>
                 </div>
-                <div class="progress mb-3" style="height: 10px; border: 2.5px solid var(--ink); border-radius: 9999px; background: #FFF;">
-                    <div class="progress-bar" role="progressbar" style="width: 68%; background-color: var(--rust);" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <!-- Left Column: Continue Learning, Your Courses & This Week -->
+    <div class="col-lg-8">
+        <!-- Continue Learning Card -->
+        <div class="retro-card mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="soft-icon-tile soft-icon-orange" style="width: 36px; height: 36px; border-radius: 10px; font-size: 1rem;">
+                        <i class="bi bi-play-fill" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="h4 fw-bold mb-0 font-headline">Continue <span class="retro-accent">learning</span></h2>
                 </div>
-                <div class="d-flex gap-2">
-                    <a asp-controller="Resources" asp-action="Details" asp-route-id="@(Model.ContinueLearning.FirstOrDefault()?.MaterialId)" class="btn-retro-primary py-1 px-3" style="font-size: 0.85rem;">
-                        Resume
-                    </a>
-                    <a asp-controller="Resources" asp-action="Reader" asp-route-id="@(Model.ContinueLearning.FirstOrDefault()?.MaterialId)" class="btn-retro-secondary py-1 px-3" style="font-size: 0.85rem;">
-                        <i class="bi bi-headphones" aria-hidden="true"></i> Listen
-                    </a>
-                </div>
+                <a asp-controller="Resources" asp-action="Index" class="fw-bold text-decoration-none" style="color: var(--rust); font-size: 0.9rem;">
+                    View all <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
 
-            <!-- Next Secondary Items using _ListItem Partial -->
+            <!-- Featured Course Card inside -->
+            <div class="p-3" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 20px;">
+                <div class="row align-items-center g-3">
+                    <!-- Warm Media Preview Box -->
+                    <div class="col-sm-4">
+                        <div class="d-flex align-items-center justify-content-center position-relative" style="height: 138px; border-radius: 16px; background: linear-gradient(135deg, #FFF3DB 0%, #FFE0B5 100%); border: 1px solid #F5D7B0;">
+                            <svg viewBox="0 0 120 90" width="110" height="84" aria-hidden="true">
+                                <rect x="20" y="54" width="80" height="14" rx="5" fill="#2563EB" />
+                                <rect x="26" y="40" width="68" height="14" rx="5" fill="#F97316" />
+                                <polygon points="60,12 86,21 60,30 34,21" fill="#374151" />
+                                <path d="M46 24 L46 31 Q60 36 74 31 L74 24" fill="#1F2937" />
+                            </svg>
+                            <a asp-controller="Resources" asp-action="Details" asp-route-id="@(Model.ContinueLearning.FirstOrDefault()?.MaterialId)" class="position-absolute d-flex align-items-center justify-content-center text-decoration-none" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(36, 28, 46, 0.72); color: #FFFFFF; border: 2px solid #FFFFFF;" aria-label="Play Data Structures Linked Lists">
+                                <i class="bi bi-play-fill fs-4" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Course Info + Progress + Actions -->
+                    <div class="col-sm-8">
+                        <span class="pill-chip pill-chip-mustard mb-2" style="font-size: 0.75rem;">68% Completed</span>
+                        <h3 class="h5 fw-bold mb-1 font-headline">Data Structures: Linked Lists</h3>
+                        <p class="text-muted mb-3 fw-semibold" style="font-size: 0.85rem;">
+                            <i class="bi bi-play-fill text-warning" aria-hidden="true"></i> Module 3 · Audio + large print available
+                        </p>
+                        <div class="progress mb-3" style="height: 10px; border-radius: 9999px; background: #F1E3D0;">
+                            <div class="progress-bar" role="progressbar" style="width: 68%; background: var(--brand-gradient); border-radius: 9999px;" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Resources" asp-action="Details" asp-route-id="@(Model.ContinueLearning.FirstOrDefault()?.MaterialId)" class="btn-retro-primary py-1 px-4" style="font-size: 0.88rem; min-height: 40px;">
+                                <i class="bi bi-play-fill" aria-hidden="true"></i> Resume
+                            </a>
+                            <a asp-controller="Resources" asp-action="Reader" asp-route-id="@(Model.ContinueLearning.FirstOrDefault()?.MaterialId)" class="btn-retro-secondary py-1 px-4" style="font-size: 0.88rem; min-height: 40px;">
+                                <i class="bi bi-headphones" aria-hidden="true"></i> Listen
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Your Courses List Card -->
+        <div class="retro-card mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="soft-icon-tile soft-icon-amber" style="width: 34px; height: 34px; border-radius: 10px; font-size: 0.95rem;">
+                    <i class="bi bi-layers-fill" aria-hidden="true"></i>
+                </span>
+                <h2 class="h5 fw-bold mb-0 font-headline">Your Courses</h2>
+            </div>
+
             @await Html.PartialAsync("_ListItem", ("Digital Literacy · Week 5 video", "Captions and interactive transcripts ready", "Captions", "bi-camera-video", "/Resources"))
             @await Html.PartialAsync("_ListItem", ("Assistive Tech Basics · Reading", "Easy-read summary and dyslexia typography applied", "Easy-Read", "bi-book", "/Resources"))
         </div>
 
         <!-- This Week Schedule -->
-        <div class="retro-card">
-            <h2 class="h4 fw-black mb-3 font-headline">This week</h2>
+        <div class="retro-card mb-0">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="soft-icon-tile soft-icon-emerald" style="width: 34px; height: 34px; border-radius: 10px; font-size: 0.95rem;">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                </span>
+                <h2 class="h5 fw-bold mb-0 font-headline">This week</h2>
+            </div>
             <div class="d-flex flex-column gap-3">
-                <div class="p-3 d-flex align-items-start justify-content-between" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);">
+                <div class="p-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #FFFDFB; border: 1px solid #F0E3D3; border-radius: 16px;">
                     <div>
                         <span class="fw-bold d-block font-headline">Lab: Linked List practice</span>
                         <span class="text-muted fw-semibold" style="font-size: 0.85rem;">Thu 10:00 · Room 204</span>
@@ -93,7 +180,7 @@
                     </div>
                     <span class="pill-chip pill-chip-mustard">Thu</span>
                 </div>
-                <div class="p-3 d-flex align-items-start justify-content-between" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);">
+                <div class="p-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #FFFDFB; border: 1px solid #F0E3D3; border-radius: 16px;">
                     <div>
                         <span class="fw-bold d-block font-headline">Quiz: Digital Literacy</span>
                         <span class="text-muted fw-semibold" style="font-size: 0.85rem;">Fri · Assistive accommodation applied</span>
@@ -108,49 +195,82 @@
     <!-- Right Column: Accessibility Profile & Announcements -->
     <div class="col-lg-4">
         <!-- Quick Accessibility Profile Card -->
-        <div class="retro-card mb-4" style="background: var(--paper-card);">
+        <div class="retro-card mb-4" style="background: linear-gradient(180deg, #FBF8FF 0%, #FFFFFF 48%);">
             <div class="d-flex align-items-center justify-content-between mb-3">
-                <h2 class="h5 fw-black mb-0 font-headline">Accessibility profile</h2>
-                <div style="width: 32px; height: 32px;">
-                    @await Html.PartialAsync("_Avatar", "Brailly")
+                <div class="d-flex align-items-center gap-2">
+                    <span class="soft-icon-tile soft-icon-violet" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: #FFFFFF;">
+                        <i class="bi bi-universal-access" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <h2 class="h6 fw-bold mb-0 font-headline">Accessibility Profile</h2>
+                        <small class="text-muted" style="font-size: 0.75rem;">Personalized for you</small>
+                    </div>
+                </div>
+                <a asp-controller="Accessibility" asp-action="Index" class="btn-retro-secondary p-0 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px; min-height: 34px;" aria-label="Open accessibility settings">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="d-flex flex-column gap-2 mb-4">
+                <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid #F3ECE2;">
+                    <span class="fw-semibold" style="font-size: 0.88rem;"><i class="bi bi-fonts me-2 text-muted"></i>Dyslexia font</span>
+                    <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.74rem;"><i class="bi bi-check-circle-fill"></i> Active</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid #F3ECE2;">
+                    <span class="fw-semibold" style="font-size: 0.88rem;"><i class="bi bi-circle-half me-2 text-muted"></i>High contrast</span>
+                    <span class="pill-chip pill-chip-sage py-0 px-2" style="font-size: 0.74rem;">Default</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid #F3ECE2;">
+                    <span class="fw-semibold" style="font-size: 0.88rem;"><i class="bi bi-volume-up me-2 text-muted"></i>Read aloud</span>
+                    <span class="pill-chip pill-chip-sky py-0 px-2" style="font-size: 0.74rem;"><i class="bi bi-play-fill"></i> 1.0x Voice</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2">
+                    <span class="fw-semibold" style="font-size: 0.88rem;"><i class="bi bi-eye-slash me-2 text-muted"></i>Reduce motion</span>
+                    <span class="pill-chip outline-neutral py-0 px-2" style="font-size: 0.74rem;">Off</span>
                 </div>
             </div>
-            <div class="d-flex flex-column gap-3 mb-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold" style="font-size: 0.9rem;">Dyslexia font</span>
-                    <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.75rem;">Active</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold" style="font-size: 0.9rem;">High contrast</span>
-                    <span class="pill-chip pill-chip-sage py-0 px-2" style="font-size: 0.75rem;">Default</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold" style="font-size: 0.9rem;">Read aloud</span>
-                    <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.75rem;">1.0× Voice</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold" style="font-size: 0.9rem;">Reduce motion</span>
-                    <span class="pill-chip pill-chip-sage py-0 px-2" style="font-size: 0.75rem;">Off</span>
-                </div>
-            </div>
+
             <a asp-controller="Accessibility" asp-action="Index" class="btn-retro-secondary w-100 text-center text-decoration-none py-2" style="font-size: 0.88rem;">
-                Open settings <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                <i class="bi bi-gear" aria-hidden="true"></i> Open settings
             </a>
         </div>
 
-        <!-- Announcements -->
-        <div class="retro-card">
-            <h2 class="h5 fw-black mb-3 font-headline">Announcements</h2>
+        <!-- Announcements Card -->
+        <div class="retro-card mb-0" style="background: linear-gradient(180deg, #FFFFFF 60%, #FFF7E8 100%);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="soft-icon-tile soft-icon-orange" style="width: 36px; height: 36px; border-radius: 12px; font-size: 1rem;">
+                        <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="h6 fw-bold mb-0 font-headline">Announcements</h2>
+                </div>
+                <a asp-controller="Resources" asp-action="Index" class="fw-bold text-decoration-none" style="color: var(--rust); font-size: 0.82rem;">View all &rarr;</a>
+            </div>
             <div class="d-flex flex-column gap-3">
-                <div class="pb-2" style="border-bottom: 2px solid var(--ink);">
-                    <span class="fw-bold d-block font-headline" style="font-size: 0.92rem;">Captioned lecture archive updated</span>
-                    <small class="text-muted fw-semibold">Computer Science · 2 h ago</small>
+                <div class="pb-3" style="border-bottom: 1px solid #F3ECE2;">
+                    <span class="fw-bold d-block font-headline" style="font-size: 0.9rem;">
+                        <span class="d-inline-block rounded-circle me-1" style="width: 8px; height: 8px; background: #F95D14;"></span>
+                        Captioned lecture archive updated
+                    </span>
+                    <small class="text-muted fw-semibold ms-3">Computer Science · 2 h ago</small>
                 </div>
                 <div>
-                    <span class="fw-bold d-block font-headline" style="font-size: 0.92rem;">Accessibility audit published</span>
-                    <small class="text-muted fw-semibold">Administration · Yesterday</small>
+                    <span class="fw-bold d-block font-headline" style="font-size: 0.9rem;">
+                        <span class="d-inline-block rounded-circle me-1" style="width: 8px; height: 8px; background: #F59E0B;"></span>
+                        Accessibility audit published
+                    </span>
+                    <small class="text-muted fw-semibold ms-3">Administration · Yesterday</small>
                 </div>
             </div>
         </div>
     </div>
+</div>
+
+<!-- Bottom Quote Pill Banner -->
+<div class="inclusive-quote-bar">
+    <span class="font-headline fw-bold" style="color: var(--ink-soft); font-size: 0.96rem;">
+        <span style="color: #F95D14; font-size: 1.25rem;">&ldquo;</span>
+        Education is the key to a more inclusive world.
+        <span style="color: #F95D14; font-size: 1.25rem;">&rdquo;</span>
+    </span>
 </div>

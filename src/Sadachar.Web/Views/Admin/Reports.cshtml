@@ -2,12 +2,13 @@
 @{
     Layout = "_AppLayout";
     ViewData["Title"] = "Reports & Analytics";
+    ViewData["UsePurpleTheme"] = true;
 }
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div>
-        <h1 class="h2 fw-black mb-1 font-headline">Statutory <span class="retro-accent">reports</span></h1>
-        <p class="text-muted mb-0 fw-semibold" style="font-size: 1rem;">Export-ready summaries for regulatory compliance audits</p>
+        <h1 class="h2 fw-bold mb-1 font-headline">Statutory <span class="retro-accent">reports</span></h1>
+        <p class="text-muted mb-0 fw-semibold" style="font-size: 0.98rem;">Export-ready summaries for regulatory compliance audits</p>
     </div>
     <div class="d-flex align-items-center gap-2">
         <a asp-action="ExportCsv" class="btn-retro-primary text-decoration-none">
@@ -35,12 +36,12 @@
 <!-- 2 Metric KPI Summary Cards -->
 <div class="row g-4 mb-4">
     <div class="col-md-6">
-        <div class="retro-card p-4 h-100" style="background: var(--paper-card); border-left: 8px solid var(--teal);">
+        <div class="retro-card p-4 h-100 mb-0">
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="text-muted fw-bold">Issues resolved within SLA</span>
                 <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.75rem;">@Model.ResolvedSlaChange</span>
             </div>
-            <div class="display-4 fw-black mb-2 font-headline" style="color: var(--teal);">
+            <div class="display-4 fw-bold mb-2 font-headline" style="color: #059669;">
                 @Model.ResolvedWithinSlaPercent%
             </div>
             <small class="text-muted fw-semibold">Statutory 72-hour turnaround enforcement by Ombudsman daemon.</small>
@@ -48,12 +49,12 @@
     </div>
 
     <div class="col-md-6">
-        <div class="retro-card p-4 h-100" style="background: var(--paper-card); border-left: 8px solid var(--rust);">
+        <div class="retro-card p-4 h-100 mb-0">
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="text-muted fw-bold">Captioned media coverage</span>
                 <span class="pill-chip pill-chip-mustard py-0 px-2" style="font-size: 0.75rem;">@Model.CaptionedCoverageChange</span>
             </div>
-            <div class="display-4 fw-black mb-2 font-headline" style="color: var(--rust);">
+            <div class="display-4 fw-bold mb-2 font-headline" style="color: #F95D14;">
                 @Model.CaptionedCoveragePercent%
             </div>
             <small class="text-muted fw-semibold">Multi-format lecture video recordings with verified synchronized subtitles.</small>
@@ -64,23 +65,23 @@
 <!-- Visual Trend Bars -->
 <div class="row g-4 mb-4">
     <div class="col-md-6">
-        <div class="retro-card h-100" style="background: var(--paper-card);">
-            <h2 class="h5 fw-black mb-3 font-headline">Resources made accessible</h2>
-            <div class="d-flex align-items-end gap-3 pt-3" style="height: 160px; border-bottom: 2.5px solid var(--ink);">
+        <div class="retro-card h-100 mb-0">
+            <h2 class="h5 fw-bold mb-3 font-headline">Resources made accessible</h2>
+            <div class="d-flex align-items-end gap-3 pt-3" style="height: 160px; border-bottom: 1px solid #EFE2D2;">
                 <div class="text-center flex-grow-1">
-                    <div style="height: 60px; background: var(--sage); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 60px; background: #A7F3D0; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Jul</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 90px; background: var(--sage); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 90px; background: #6EE7B7; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Aug</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 120px; background: var(--sage); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 120px; background: #34D399; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Sep</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 150px; background: var(--teal); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 150px; background: #059669; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Oct</small>
                 </div>
             </div>
@@ -89,23 +90,23 @@
     </div>
 
     <div class="col-md-6">
-        <div class="retro-card h-100" style="background: var(--paper-card);">
-            <h2 class="h5 fw-black mb-3 font-headline">Average resolution turnaround (days)</h2>
-            <div class="d-flex align-items-end gap-3 pt-3" style="height: 160px; border-bottom: 2.5px solid var(--ink);">
+        <div class="retro-card h-100 mb-0">
+            <h2 class="h5 fw-bold mb-3 font-headline">Average resolution turnaround (days)</h2>
+            <div class="d-flex align-items-end gap-3 pt-3" style="height: 160px; border-bottom: 1px solid #EFE2D2;">
                 <div class="text-center flex-grow-1">
-                    <div style="height: 140px; background: var(--blush); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 140px; background: #FED7AA; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Jul (4.2d)</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 110px; background: var(--blush); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 110px; background: #FDBA74; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Aug (3.1d)</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 80px; background: var(--blush); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 80px; background: #FB923C; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Sep (2.4d)</small>
                 </div>
                 <div class="text-center flex-grow-1">
-                    <div style="height: 50px; background: var(--rust); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; box-shadow: 2px 0 0 var(--ink);"></div>
+                    <div style="height: 50px; background: #F95D14; border-radius: 10px 10px 0 0;"></div>
                     <small class="fw-bold mt-1 d-block font-headline">Oct (1.8d)</small>
                 </div>
             </div>
@@ -115,29 +116,29 @@
 </div>
 
 <!-- Audit Activity Log Table -->
-<div class="retro-card" style="background: var(--paper-card);">
-    <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 3px solid var(--ink);">
-        <h2 class="h5 fw-black mb-0 font-headline">Institutional statutory audit log</h2>
+<div class="retro-card mb-0">
+    <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+        <h2 class="h5 fw-bold mb-0 font-headline">Institutional statutory audit log</h2>
         <span class="pill-chip pill-chip-mustard">Immutable Ledger</span>
     </div>
 
     <div class="table-responsive">
         <table class="table align-middle" style="font-size: 0.88rem;">
             <thead>
-                <tr style="border-bottom: 2.5px solid var(--ink);">
-                    <th scope="col" class="fw-black font-headline">Timestamp</th>
-                    <th scope="col" class="fw-black font-headline">Action</th>
-                    <th scope="col" class="fw-black font-headline">Actor</th>
-                    <th scope="col" class="fw-black font-headline">Details</th>
+                <tr style="border-bottom: 1px solid #EFE2D2;">
+                    <th scope="col" class="fw-bold font-headline">Timestamp</th>
+                    <th scope="col" class="fw-bold font-headline">Action</th>
+                    <th scope="col" class="fw-bold font-headline">Actor</th>
+                    <th scope="col" class="fw-bold font-headline">Details</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var log in Model.AuditLogs)
                 {
-                    <tr style="border-bottom: 1.5px solid var(--ink);">
+                    <tr style="border-bottom: 1px solid #F5EDE2;">
                         <td class="text-muted fw-semibold">@log.Timestamp.ToString("yyyy-MM-dd HH:mm")</td>
-                        <td class="fw-black font-headline">@log.Action</td>
-                        <td class="fw-bold">@log.ActorName</td>
+                        <td class="fw-bold font-headline">@log.Action</td>
+                        <td class="fw-semibold">@log.ActorName</td>
                         <td><span class="pill-chip pill-chip-sage py-0 px-2" style="font-size: 0.75rem;">@log.Details</span></td>
                     </tr>
                 }

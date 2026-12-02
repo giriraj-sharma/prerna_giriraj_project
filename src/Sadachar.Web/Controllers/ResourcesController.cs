@@ -20,6 +20,7 @@ public class ResourcesController : Controller
         _userManager = userManager;
     }
 
+    [AllowAnonymous]
     [HttpGet("/Resources")]
     [HttpGet("/Resources/Index")]
     public async Task<IActionResult> Index(string? format = "All", string? search = null, string? sort = "recent")
@@ -66,6 +67,7 @@ public class ResourcesController : Controller
         return View(vm);
     }
 
+    [AllowAnonymous]
     [HttpGet("/Resources/Details/{id:guid}")]
     public async Task<IActionResult> Details(Guid id, string? format = "Text")
     {
@@ -99,6 +101,7 @@ public class ResourcesController : Controller
         return View(vm);
     }
 
+    [AllowAnonymous]
     [HttpGet("/Reader")]
     [HttpGet("/Resources/Reader")]
     [HttpGet("/Resources/Reader/{id:guid}")]

@@ -1,30 +1,33 @@
 @model (string Title, string Description, string Meta, string Icon, string Url)
 
-<div class="retro-list-item d-flex align-items-center justify-content-between p-3 mb-2" style="background: var(--paper-card); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink);">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 mb-2" style="background: #FFFDFB; border: 1px solid #F0E3D3; border-radius: 18px; box-shadow: 0 4px 12px rgba(178, 109, 38, 0.06);">
     <div class="d-flex align-items-center gap-3">
         @if (!string.IsNullOrEmpty(Model.Icon))
         {
-            <div class="d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--mustard); box-shadow: 2px 2px 0 var(--ink);">
+            var tileClass = Model.Icon.Contains("video") ? "soft-icon-amber" : "soft-icon-violet";
+            <div class="soft-icon-tile @tileClass">
                 <i class="bi @Model.Icon fs-5" aria-hidden="true"></i>
             </div>
         }
         <div>
-            <div class="fw-bold" style="color: var(--ink); font-size: 0.95rem;">@Model.Title</div>
+            <div class="fw-bold font-headline" style="color: var(--ink); font-size: 0.96rem;">@Model.Title</div>
             @if (!string.IsNullOrEmpty(Model.Description))
             {
-                <div class="text-muted" style="font-size: 0.85rem;">@Model.Description</div>
+                <div class="text-muted" style="font-size: 0.84rem;">@Model.Description</div>
             }
         </div>
     </div>
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex align-items-center gap-2 ms-auto">
         @if (!string.IsNullOrEmpty(Model.Meta))
         {
-            <span class="pill-chip pill-chip-sage" style="font-size: 0.75rem;">@Model.Meta</span>
+            <span class="pill-chip pill-chip-teal" style="font-size: 0.78rem;">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i> @Model.Meta
+            </span>
         }
         @if (!string.IsNullOrEmpty(Model.Url))
         {
-            <a href="@Model.Url" class="btn-retro-secondary px-3 py-1" style="font-size: 0.82rem; min-height: 38px;">
-                Open <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            <a href="@Model.Url" class="btn-retro-secondary px-3 py-1" style="font-size: 0.84rem; min-height: 38px;">
+                Open <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </a>
         }
     </div>

@@ -4,16 +4,16 @@
     ViewData["Title"] = "Support and Complaints Portal";
 }
 
-<div class="mb-4">
+<div class="hero-greeting-banner mb-4 p-4">
     <div class="d-flex align-items-center gap-3">
-        <div class="brush-blob brush-blob-coral" style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;">
-            <div style="width: 44px; height: 44px;">
+        <div class="brush-blob brush-blob-coral" style="width: 58px; height: 58px;">
+            <div style="width: 46px; height: 46px;">
                 @await Html.PartialAsync("_Avatar", "Roly")
             </div>
         </div>
         <div>
-            <h1 class="h2 fw-black mb-1 font-headline">Support & <span class="retro-accent">grievance</span></h1>
-            <p class="text-muted mb-0 fw-semibold" style="font-size: 1rem;">Report access barriers, accommodation needs, and track resolution under 72h SLA</p>
+            <h1 class="h2 fw-bold mb-1 font-headline">Support & <span class="retro-accent">grievance</span></h1>
+            <p class="text-muted mb-0 fw-semibold" style="font-size: 0.96rem;">Report access barriers, accommodation needs, and track resolution under 72h SLA</p>
         </div>
     </div>
 </div>
@@ -21,9 +21,12 @@
 <div class="row g-4">
     <!-- Left Column: New Request Form -->
     <div class="col-lg-6">
-        <div class="retro-card" style="background: var(--paper-card);">
-            <h2 class="h5 fw-black mb-3 pb-2 font-headline" style="border-bottom: 3px solid var(--ink);">
-                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Submit barrier report
+        <div class="retro-card mb-0">
+            <h2 class="h5 fw-bold mb-3 pb-3 font-headline d-flex align-items-center gap-2" style="border-bottom: 1px solid #EFE2D2;">
+                <span class="soft-icon-tile soft-icon-orange" style="width: 34px; height: 34px; border-radius: 10px; font-size: 1rem;">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                </span>
+                Submit barrier report
             </h2>
 
             <form asp-action="Create" method="post" novalidate>
@@ -66,9 +69,9 @@
                 </div>
 
                 <!-- Confidential Option (DPDP Compliant) -->
-                <div class="mb-4 p-3" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px;">
+                <div class="mb-4 p-3" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 16px;">
                     <div class="form-check">
-                        <input asp-for="NewTicket.IsConfidential" class="form-check-input" style="border: 2px solid var(--ink);" />
+                        <input asp-for="NewTicket.IsConfidential" class="form-check-input" style="border: 1.5px solid #D9C4AE;" />
                         <label asp-for="NewTicket.IsConfidential" class="form-check-label fw-bold">
                             Submit confidentially
                         </label>
@@ -88,19 +91,19 @@
     <!-- Right Column: Help Centre & My Requests -->
     <div class="col-lg-6">
         <!-- Help Centre -->
-        <div class="retro-card mb-4" style="background: var(--paper-card);">
-            <h2 class="h5 fw-black mb-3 font-headline">Help centre & resources</h2>
-            <div class="row g-2">
+        <div class="retro-card mb-4">
+            <h2 class="h5 fw-bold mb-3 font-headline">Help centre & resources</h2>
+            <div class="row g-3">
                 <div class="col-sm-6">
-                    <div class="p-3 h-100" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);">
-                        <span class="fw-black font-headline d-block mb-1">Reporting guide</span>
+                    <div class="p-3 h-100" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 16px;">
+                        <span class="fw-bold font-headline d-block mb-1">Reporting guide</span>
                         <small class="text-muted d-block mb-2 fw-semibold">2 min read</small>
                         <a href="#" onclick="alert('Help Guide: You can report digital barriers like lack of alt-text, missing captions, or physical access issues like blocked ramps.'); return false;" class="fw-bold text-decoration-none" style="font-size: 0.85rem; color: var(--rust);">Read guide &rarr;</a>
                     </div>
                 </div>
                 <div class="col-sm-6">
-                    <div class="p-3 h-100" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);">
-                        <span class="fw-black font-headline d-block mb-1">Statutory rights</span>
+                    <div class="p-3 h-100" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 16px;">
+                        <span class="fw-bold font-headline d-block mb-1">Statutory rights</span>
                         <small class="text-muted d-block mb-2 fw-semibold">5 min read</small>
                         <a href="#" onclick="alert('Rights Guide: Institutional policy guarantees 72-hour turnaround for accommodation requests under the RPwD Act 2016.'); return false;" class="fw-bold text-decoration-none" style="font-size: 0.85rem; color: var(--rust);">Read policies &rarr;</a>
                     </div>
@@ -109,20 +112,20 @@
         </div>
 
         <!-- My Requests Table -->
-        <div class="retro-card" style="background: var(--paper-card);">
-            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 3px solid var(--ink);">
-                <h2 class="h5 fw-black mb-0 font-headline">My requests</h2>
+        <div class="retro-card mb-0">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+                <h2 class="h5 fw-bold mb-0 font-headline">My requests</h2>
                 <span class="pill-chip pill-chip-mustard">@Model.MyTickets.Count logged</span>
             </div>
 
             <div class="table-responsive">
                 <table class="table align-middle" style="font-size: 0.88rem;">
                     <thead>
-                        <tr style="border-bottom: 2.5px solid var(--ink);">
-                            <th scope="col" class="fw-black font-headline">ID</th>
-                            <th scope="col" class="fw-black font-headline">Subject</th>
-                            <th scope="col" class="fw-black font-headline">Opened</th>
-                            <th scope="col" class="fw-black font-headline">Status</th>
+                        <tr style="border-bottom: 1px solid #EFE2D2;">
+                            <th scope="col" class="fw-bold font-headline">ID</th>
+                            <th scope="col" class="fw-bold font-headline">Subject</th>
+                            <th scope="col" class="fw-bold font-headline">Opened</th>
+                            <th scope="col" class="fw-bold font-headline">Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -146,8 +149,8 @@
                                     _ => "sage"
                                 };
 
-                                <tr style="border-bottom: 1.5px solid var(--ink);">
-                                    <td><span class="fw-black font-headline">@t.TicketNumber</span></td>
+                                <tr style="border-bottom: 1px solid #F5EDE2;">
+                                    <td><span class="fw-bold font-headline">@t.TicketNumber</span></td>
                                     <td>
                                         <div class="fw-bold font-headline">@t.Subject</div>
                                         <small class="text-muted fw-semibold">@t.Category</small>

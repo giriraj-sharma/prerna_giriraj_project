@@ -11,17 +11,18 @@
         <!-- Left Side: Welcome & Assistive Preview Controls -->
         <div class="col-lg-5">
             <span class="pill-chip pill-chip-teal mb-3"><i class="bi bi-person-badge" aria-hidden="true"></i> Personal Workspace</span>
-            <h1 class="display-6 fw-black mb-3 font-headline" style="color: var(--ink);">
+            <h1 class="display-6 fw-bold mb-3 font-headline" style="color: var(--ink);">
                 Welcome back to a learning space that <span class="retro-accent">fits</span> you.
             </h1>
-            <p class="lead mb-4" style="color: var(--muted); font-size: 1.05rem; line-height: 1.625;">
+            <p class="lead mb-4" style="color: var(--ink-soft); font-size: 1.04rem; line-height: 1.625;">
                 Sign in to continue with your saved accessibility profile, customized contrast, fonts, and assistive speech tools.
             </p>
 
             <!-- Preview Settings Box Before Login -->
-            <div class="retro-card p-4 mb-4" style="background: var(--paper-card);">
+            <div class="retro-card p-4 mb-4">
                 <div class="fw-bold mb-3 d-flex align-items-center gap-2 font-headline fs-5">
-                    <i class="bi bi-eye" aria-hidden="true"></i> Preview settings before you sign in
+                    <span class="soft-icon-tile soft-icon-violet" style="width: 36px; height: 36px; font-size: 1rem;"><i class="bi bi-eye" aria-hidden="true"></i></span>
+                    Preview settings before sign in
                 </div>
                 <div class="d-flex flex-column gap-3">
                     <div class="d-flex align-items-center justify-content-between">
@@ -29,7 +30,7 @@
                             <span class="fw-bold d-block">High-contrast mode</span>
                             <small class="text-muted">Pure black & gold palette for low vision</small>
                         </div>
-                        <button type="button" class="btn-retro-secondary py-1 px-3" id="btn-toggle-contrast" onclick="toggleContrastMode()" style="font-size: 0.85rem;">
+                        <button type="button" class="btn-retro-secondary py-1 px-3" id="btn-toggle-contrast" onclick="toggleContrastMode()" style="font-size: 0.85rem; min-height: 38px;">
                             Toggle
                         </button>
                     </div>
@@ -38,7 +39,7 @@
                             <span class="fw-bold d-block">Large text</span>
                             <small class="text-muted">Scale font size up by 125%</small>
                         </div>
-                        <button type="button" class="btn-retro-secondary py-1 px-3" id="btn-toggle-large-text" onclick="toggleLargeText()" style="font-size: 0.85rem;">
+                        <button type="button" class="btn-retro-secondary py-1 px-3" id="btn-toggle-large-text" onclick="toggleLargeText()" style="font-size: 0.85rem; min-height: 38px;">
                             Toggle
                         </button>
                     </div>
@@ -47,26 +48,26 @@
                             <span class="fw-bold d-block">Read aloud sample</span>
                             <small class="text-muted">Test browser speech synthesis</small>
                         </div>
-                        <button type="button" class="btn-retro-secondary py-1 px-3" onclick="testReadAloud()" style="font-size: 0.85rem;">
-                            <i class="bi bi-volume-up" aria-hidden="true"></i> Play
+                        <button type="button" class="btn-retro-secondary p-0" id="btn-login-tts" onclick="testReadAloud()" style="width: 40px; height: 40px; min-height: 40px; border-radius: 50% !important;" aria-label="Play or pause sample read aloud" title="Play / Pause sample">
+                            <i class="bi bi-play-fill fs-5" id="login-tts-icon" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Pre-seeded accounts quick fill with Avatars -->
-            <div class="p-3" style="background: var(--paper-card); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink);">
-                <strong class="d-block mb-2 font-headline" style="font-size: 0.92rem;"><i class="bi bi-key-fill text-warning"></i> Demo Accounts (Password: <code>Access@123</code>):</strong>
+            <div class="retro-card p-3 mb-0">
+                <strong class="d-block mb-2 font-headline" style="font-size: 0.92rem;"><i class="bi bi-key-fill text-warning me-1"></i> Demo Accounts (Password: <code>Access@123</code>):</strong>
                 <div class="d-flex flex-wrap gap-2 pt-1">
-                    <button type="button" class="btn-retro-secondary py-1 px-2 d-inline-flex align-items-center gap-1" style="font-size: 0.82rem;" onclick="fillLogin('student@accessed.local')">
+                    <button type="button" class="btn-retro-secondary py-1 px-3 d-inline-flex align-items-center gap-2" style="font-size: 0.82rem; min-height: 38px;" onclick="fillLogin('student@accessed.local')">
                         <span style="width: 20px; height: 20px; display: inline-block;">@await Html.PartialAsync("_Avatar", "Echo")</span>
                         Student
                     </button>
-                    <button type="button" class="btn-retro-secondary py-1 px-2 d-inline-flex align-items-center gap-1" style="font-size: 0.82rem;" onclick="fillLogin('teacher@accessed.local')">
+                    <button type="button" class="btn-retro-secondary py-1 px-3 d-inline-flex align-items-center gap-2" style="font-size: 0.82rem; min-height: 38px;" onclick="fillLogin('teacher@accessed.local')">
                         <span style="width: 20px; height: 20px; display: inline-block;">@await Html.PartialAsync("_Avatar", "Pip")</span>
                         Teacher
                     </button>
-                    <button type="button" class="btn-retro-secondary py-1 px-2 d-inline-flex align-items-center gap-1" style="font-size: 0.82rem;" onclick="fillLogin('admin@accessed.local')">
+                    <button type="button" class="btn-retro-secondary py-1 px-3 d-inline-flex align-items-center gap-2" style="font-size: 0.82rem; min-height: 38px;" onclick="fillLogin('admin@accessed.local')">
                         <span style="width: 20px; height: 20px; display: inline-block;">@await Html.PartialAsync("_Avatar", "Lumo")</span>
                         Admin
                     </button>
@@ -76,16 +77,16 @@
 
         <!-- Right Side: Tabbed Sign In / Register Form -->
         <div class="col-lg-6 col-xl-5">
-            <div class="retro-card p-4" style="background: var(--paper-card);">
+            <div class="retro-card p-4 mb-0">
                 <!-- Segmented Tabs -->
-                <ul class="nav nav-pills nav-fill mb-4 p-1" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 14px;" role="tablist">
+                <ul class="nav nav-pills nav-fill mb-4 p-1" style="background: #FFF6E9; border: 1px solid #EFE2D2; border-radius: 9999px;" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link @(activeTab == "login" ? "active" : "") fw-bold" id="login-tab" data-bs-toggle="pill" data-bs-target="#tab-pane-login" type="button" role="tab" aria-controls="tab-pane-login" aria-selected="@(activeTab == "login" ? "true" : "false")" style="border-radius: 10px; color: var(--ink);">
+                        <button class="nav-link @(activeTab == "login" ? "active" : "") fw-bold" id="login-tab" data-bs-toggle="pill" data-bs-target="#tab-pane-login" type="button" role="tab" aria-controls="tab-pane-login" aria-selected="@(activeTab == "login" ? "true" : "false")" style="border-radius: 9999px; color: var(--ink);">
                             Sign in
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link @(activeTab == "register" ? "active" : "") fw-bold" id="register-tab" data-bs-toggle="pill" data-bs-target="#tab-pane-register" type="button" role="tab" aria-controls="tab-pane-register" aria-selected="@(activeTab == "register" ? "true" : "false")" style="border-radius: 10px; color: var(--ink);">
+                        <button class="nav-link @(activeTab == "register" ? "active" : "") fw-bold" id="register-tab" data-bs-toggle="pill" data-bs-target="#tab-pane-register" type="button" role="tab" aria-controls="tab-pane-register" aria-selected="@(activeTab == "register" ? "true" : "false")" style="border-radius: 9999px; color: var(--ink);">
                             Register
                         </button>
                     </li>
@@ -98,7 +99,7 @@
                             @Html.AntiForgeryToken()
                             <input type="hidden" asp-for="ReturnUrl" />
 
-                            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" style="border: 3px solid var(--ink); border-radius: 10px; font-size: 0.88rem;" role="alert"></div>
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" style="border: 1px solid #FCA5A5; border-radius: 12px; font-size: 0.88rem;" role="alert"></div>
 
                             <div class="mb-3">
                                 <label asp-for="Email" class="form-label fw-bold">Email address</label>
@@ -116,7 +117,7 @@
                             </div>
 
                             <div class="mb-4 form-check">
-                                <input asp-for="RememberMe" class="form-check-input" style="border: 2px solid var(--ink);" />
+                                <input asp-for="RememberMe" class="form-check-input" style="border: 1.5px solid #D9C4AE;" />
                                 <label asp-for="RememberMe" class="form-check-label fw-bold" style="font-size: 0.9rem;">Remember me</label>
                             </div>
 
@@ -155,23 +156,23 @@
                             <!-- Role Selector (Student or Teacher) with Avatar preview -->
                             <div class="mb-3">
                                 <label class="form-label fw-bold d-block">Register as</label>
-                                <div class="d-flex gap-3">
+                                <div class="d-flex flex-wrap gap-3">
                                     <div class="form-check d-flex align-items-center gap-1">
-                                        <input class="form-check-input" type="radio" name="Role" id="role-student" value="1" checked style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="radio" name="Role" id="role-student" value="1" checked style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold d-flex align-items-center gap-1" for="role-student">
                                             <span style="width: 22px; height: 22px; display: inline-block;">@await Html.PartialAsync("_Avatar", "Echo")</span>
                                             Student
                                         </label>
                                     </div>
                                     <div class="form-check d-flex align-items-center gap-1">
-                                        <input class="form-check-input" type="radio" name="Role" id="role-teacher" value="2" style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="radio" name="Role" id="role-teacher" value="2" style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold d-flex align-items-center gap-1" for="role-teacher">
                                             <span style="width: 22px; height: 22px; display: inline-block;">@await Html.PartialAsync("_Avatar", "Pip")</span>
                                             Teacher
                                         </label>
                                     </div>
                                     <div class="form-check text-muted" title="Admin registration is not public">
-                                        <input class="form-check-input" type="radio" id="role-admin" disabled style="border: 2px solid #ccc;">
+                                        <input class="form-check-input" type="radio" id="role-admin" disabled style="border: 1.5px solid #ddd;">
                                         <label class="form-check-label" for="role-admin">Admin</label>
                                     </div>
                                 </div>
@@ -182,19 +183,19 @@
                                 <label class="form-label fw-bold d-block mb-1">Accessibility guide match (optional)</label>
                                 <div class="d-flex flex-wrap gap-2">
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Visual" id="need-visual" style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Visual" id="need-visual" style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold" for="need-visual">Visual (Lumo)</label>
                                     </div>
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Hearing" id="need-hearing" style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Hearing" id="need-hearing" style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold" for="need-hearing">Hearing (Echo)</label>
                                     </div>
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Motor" id="need-motor" style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Motor" id="need-motor" style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold" for="need-motor">Mobility (Roly)</label>
                                     </div>
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Learning" id="need-learning" style="border: 2px solid var(--ink);">
+                                        <input class="form-check-input" type="checkbox" name="AccessibilityNeeds" value="Learning" id="need-learning" style="border: 1.5px solid #D9C4AE;">
                                         <label class="form-check-label fw-bold" for="need-learning">Dyslexic (Dot)</label>
                                     </div>
                                 </div>
@@ -210,6 +211,19 @@
         </div>
     </div>
 </div>
+
+@section Styles {
+    <style>
+        #authTabContent, .nav-pills .nav-link.active {
+            border-radius: 9999px;
+        }
+        .nav-pills .nav-link.active {
+            background: var(--brand-gradient) !important;
+            color: #FFFFFF !important;
+            box-shadow: var(--brand-shadow);
+        }
+    </style>
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
@@ -238,13 +252,44 @@
             }
         }
 
+        let loginTtsPlaying = false;
+        let loginTtsPaused = false;
         function testReadAloud() {
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance("Welcome to AccessEd. Accessibility is active.");
-                utterance.rate = 1.0;
-                window.speechSynthesis.speak(utterance);
-            } else {
+            if (!('speechSynthesis' in window)) {
                 alert("Web Speech API is not supported in this browser.");
+                return;
+            }
+            const icon = document.getElementById('login-tts-icon');
+            const btn = document.getElementById('btn-login-tts');
+
+            if (!loginTtsPlaying && !loginTtsPaused) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance("Welcome to AccessEd. Accessibility voice narration is active.");
+                utterance.rate = 1.0;
+                window.__loginTtsUtterance = utterance;
+                utterance.onend = () => {
+                    loginTtsPlaying = false;
+                    loginTtsPaused = false;
+                    if (icon) icon.className = 'bi bi-play-fill fs-5';
+                    if (btn) btn.setAttribute('aria-label', 'Play sample read aloud');
+                };
+                loginTtsPlaying = true;
+                loginTtsPaused = false;
+                if (icon) icon.className = 'bi bi-pause-fill fs-5';
+                if (btn) btn.setAttribute('aria-label', 'Pause sample read aloud');
+                window.speechSynthesis.speak(utterance);
+            } else if (loginTtsPlaying && !loginTtsPaused) {
+                loginTtsPlaying = false;
+                loginTtsPaused = true;
+                window.speechSynthesis.pause();
+                if (icon) icon.className = 'bi bi-play-fill fs-5';
+                if (btn) btn.setAttribute('aria-label', 'Resume sample read aloud');
+            } else if (loginTtsPaused) {
+                loginTtsPlaying = true;
+                loginTtsPaused = false;
+                if (icon) icon.className = 'bi bi-pause-fill fs-5';
+                if (btn) btn.setAttribute('aria-label', 'Pause sample read aloud');
+                window.speechSynthesis.resume();
             }
         }
     </script>

@@ -1,123 +1,130 @@
 @model Sadachar.Web.ViewModels.TtsReaderViewModel
 @{
-    Layout = "_AppLayout";
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    Layout = isAuth ? "_AppLayout" : "_Layout";
     ViewData["Title"] = "Reader Mode (TTS)";
+    ViewData["UsePurpleTheme"] = true;
 }
 
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-    <div>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-1" style="font-size: 0.85rem;">
-                <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none fw-bold" style="color: var(--rust);">Library</a></li>
-                <li class="breadcrumb-item active fw-semibold" aria-current="page">@Model.Module</li>
-            </ol>
-        </nav>
-        <h1 class="h2 fw-black mb-0 font-headline">@Model.Title</h1>
-    </div>
-    <div class="d-flex gap-2">
-        <a asp-action="Details" asp-route-id="@Model.MaterialId" class="btn-retro-secondary text-decoration-none">
-            <i class="bi bi-file-text me-1" aria-hidden="true"></i> Standard view
-        </a>
-    </div>
-</div>
-
-<div class="row g-4">
-    <!-- Reader Text Display Area with Sentence Highlighting -->
-    <div class="col-lg-8">
-        <div class="retro-card p-4 p-md-5" style="background: var(--paper-card); min-height: 480px;">
-            <div class="d-flex align-items-center justify-content-between mb-4 pb-2" style="border-bottom: 3px solid var(--ink);">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="pill-chip pill-chip-sky"><i class="bi bi-volume-up" aria-hidden="true"></i> TTS active</span>
-                    <span class="pill-chip pill-chip-teal"><i class="bi bi-badge-cc" aria-hidden="true"></i> Synchronized</span>
-                </div>
-                <span class="pill-chip pill-chip-mustard" id="sentence-counter" style="font-size: 0.85rem;">Sentence 1 of @Model.Sentences.Count</span>
-            </div>
-
-            <!-- Sentences with Clickable & Spoken Highlighting -->
-            <div id="tts-content-body" class="reader-text" style="font-size: 1.25rem; line-height: 2.1; font-family: var(--font-heading);">
-                @for (int i = 0; i < Model.Sentences.Count; i++)
-                {
-                    <span class="tts-sentence" id="sentence-@i" onclick="jumpToSentence(@i)" tabindex="0" role="button" aria-label="Read sentence @(i + 1)" style="cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: background 0.15s ease;">
-                        @Model.Sentences[i]
-                    </span>
-                    @(" ")
-                }
-            </div>
-
-            <div class="mt-5 pt-3 d-flex justify-content-between align-items-center text-muted" style="border-top: 3px solid var(--ink); font-size: 0.88rem;">
-                <span id="tts-status-text" class="fw-bold"><i class="bi bi-info-circle me-1" aria-hidden="true"></i> Click any sentence or press Space to read.</span>
-                <span id="tts-playback-timer" class="fw-bold font-headline">00:00 / 02:30</span>
-            </div>
+<div class="@(isAuth ? "" : "container-xl py-5")">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1" style="font-size: 0.85rem;">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none fw-bold" style="color: var(--rust);">Library</a></li>
+                    <li class="breadcrumb-item active fw-semibold" aria-current="page">@Model.Module</li>
+                </ol>
+            </nav>
+            <h1 class="h2 fw-bold mb-0 font-headline">@Model.Title</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Details" asp-route-id="@Model.MaterialId" class="btn-retro-secondary text-decoration-none">
+                <i class="bi bi-file-text me-1" aria-hidden="true"></i> Standard view
+            </a>
         </div>
     </div>
 
-    <!-- Right Column: Full TTS Audio Control Panel & Shortcut Hints -->
-    <div class="col-lg-4">
-        <div class="retro-card sticky-top" style="top: 24px; background: var(--paper-card);">
-            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 3px solid var(--ink);">
-                <h2 class="h5 fw-black mb-0 font-headline">
-                    <i class="bi bi-sliders me-1" aria-hidden="true"></i> Audio controls
-                </h2>
-                <div style="width: 32px; height: 32px;">
-                    @await Html.PartialAsync("_Avatar", "Echo")
+    <div class="row g-4">
+        <!-- Reader Text Display Area with Sentence Highlighting -->
+        <div class="col-lg-8">
+            <div class="retro-card p-4 p-md-5 mb-0" style="min-height: 480px;">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="pill-chip pill-chip-sky"><i class="bi bi-volume-up" aria-hidden="true"></i> TTS active</span>
+                        <span class="pill-chip pill-chip-teal"><i class="bi bi-badge-cc" aria-hidden="true"></i> Synchronized</span>
+                    </div>
+                    <span class="pill-chip pill-chip-mustard" id="sentence-counter" style="font-size: 0.85rem;">Sentence 1 of @Model.Sentences.Count</span>
+                </div>
+
+                <!-- Sentences with Clickable & Spoken Highlighting -->
+                <div id="tts-content-body" class="reader-text" style="font-size: 1.25rem; line-height: 2.1; font-family: var(--font-heading); font-weight: 500;">
+                    @for (int i = 0; i < Model.Sentences.Count; i++)
+                    {
+                        <span class="tts-sentence" id="sentence-@i" onclick="jumpToSentence(@i)" tabindex="0" role="button" aria-label="Read sentence @(i + 1)" style="cursor: pointer; padding: 3px 6px; border-radius: 8px; transition: background 0.15s ease;">
+                            @Model.Sentences[i]
+                        </span>
+                        @(" ")
+                    }
+                </div>
+
+                <div class="mt-5 pt-3 d-flex justify-content-between align-items-center text-muted" style="border-top: 1px solid #EFE2D2; font-size: 0.88rem;">
+                    <span id="tts-status-text" class="fw-semibold"><i class="bi bi-info-circle me-1" aria-hidden="true"></i> Click any sentence or press Space to read.</span>
+                    <span id="tts-playback-timer" class="fw-bold font-headline">00:00 / 02:30</span>
                 </div>
             </div>
+        </div>
 
-            <!-- Primary Playback Action Controls with Key-Like Buttons -->
-            <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
-                <button type="button" class="btn-retro-secondary" id="btn-prev" onclick="previousSentence()" style="width: 48px; height: 48px; border-radius: 50%; padding: 0;" title="Previous sentence (Left Arrow)" aria-label="Previous sentence">
-                    <i class="bi bi-skip-start-fill fs-5" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-retro-primary" id="btn-play-pause" onclick="togglePlayPause()" style="width: 60px; height: 60px; border-radius: 50%; padding: 0;" title="Play or Pause (Space)" aria-label="Play or pause speech">
-                    <i class="bi bi-play-fill fs-2" id="icon-play-pause" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-retro-secondary" id="btn-next" onclick="nextSentence()" style="width: 48px; height: 48px; border-radius: 50%; padding: 0;" title="Next sentence (Right Arrow)" aria-label="Next sentence">
-                    <i class="bi bi-skip-end-fill fs-5" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-retro-secondary" id="btn-stop" onclick="stopSpeech()" style="width: 48px; height: 48px; border-radius: 50%; padding: 0; color: var(--coral);" title="Stop speech" aria-label="Stop speech">
-                    <i class="bi bi-stop-fill fs-5" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <!-- Voice Selection -->
-            <div class="mb-3">
-                <label for="voice-select" class="form-label fw-bold">Voice selection</label>
-                <select id="voice-select" class="accessed-select" aria-label="Select text to speech voice">
-                    <option value="">Detecting available voices...</option>
-                </select>
-            </div>
-
-            <!-- Speed Slider -->
-            <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label for="speed-slider" class="form-label fw-bold mb-0">Speed</label>
-                    <span id="speed-label" class="pill-chip pill-chip-mustard py-0 px-2">1.0×</span>
+        <!-- Right Column: Full TTS Audio Control Panel & Shortcut Hints -->
+        <div class="col-lg-4">
+            <div class="retro-card sticky-top mb-0" style="top: 86px;">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+                    <h2 class="h5 fw-bold mb-0 font-headline d-flex align-items-center gap-2">
+                        <span class="soft-icon-tile soft-icon-orange" style="width: 34px; height: 34px; border-radius: 10px; font-size: 1rem;">
+                            <i class="bi bi-sliders" aria-hidden="true"></i>
+                        </span>
+                        Audio controls
+                    </h2>
+                    <div style="width: 34px; height: 34px;">
+                        @await Html.PartialAsync("_Avatar", "Echo")
+                    </div>
                 </div>
-                <input type="range" class="form-range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" oninput="updateSpeed(this.value)" style="accent-color: var(--rust);" aria-label="Speech speed" />
-                <div class="d-flex justify-content-between text-muted fw-bold" style="font-size: 0.75rem;">
-                    <span>0.5×</span>
-                    <span>1.0×</span>
-                    <span>1.5×</span>
-                    <span>2.0×</span>
-                </div>
-            </div>
 
-            <!-- Pitch Slider -->
-            <div class="mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label for="pitch-slider" class="form-label fw-bold mb-0">Pitch</label>
-                    <span id="pitch-label" class="pill-chip pill-chip-sage py-0 px-2">1.0</span>
+                <!-- Primary Playback Action Controls -->
+                <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
+                    <button type="button" class="btn-retro-secondary" id="btn-prev" onclick="previousSentence()" style="width: 46px; height: 46px; border-radius: 50% !important; padding: 0;" title="Previous sentence (Left Arrow)" aria-label="Previous sentence">
+                        <i class="bi bi-skip-start-fill fs-5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn-retro-primary" id="btn-play-pause" onclick="togglePlayPause()" style="width: 58px; height: 58px; border-radius: 50% !important; padding: 0;" title="Play or Pause (Space)" aria-label="Play or pause speech">
+                        <i class="bi bi-play-fill fs-2" id="icon-play-pause" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn-retro-secondary" id="btn-next" onclick="nextSentence()" style="width: 46px; height: 46px; border-radius: 50% !important; padding: 0;" title="Next sentence (Right Arrow)" aria-label="Next sentence">
+                        <i class="bi bi-skip-end-fill fs-5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn-retro-secondary" id="btn-stop" onclick="stopSpeech()" style="width: 46px; height: 46px; border-radius: 50% !important; padding: 0; color: #EF4444 !important;" title="Stop speech" aria-label="Stop speech">
+                        <i class="bi bi-stop-fill fs-5" aria-hidden="true"></i>
+                    </button>
                 </div>
-                <input type="range" class="form-range" id="pitch-slider" min="0.5" max="1.5" step="0.1" value="1.0" oninput="updatePitch(this.value)" style="accent-color: var(--teal);" aria-label="Speech pitch" />
-            </div>
 
-            <!-- Shortcut Hints Box -->
-            <div class="p-3" style="background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink);">
-                <div class="fw-bold mb-2 font-headline" style="font-size: 0.88rem;"><i class="bi bi-keyboard me-1" aria-hidden="true"></i> Keyboard Shortcuts</div>
-                <div class="d-flex flex-column gap-1" style="font-size: 0.8rem;">
-                    <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ink);">Space</kbd> : play / pause</div>
-                    <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ink);">←</kbd> <kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ink);">→</kbd> : previous / next sentence</div>
-                    <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ink);">+</kbd> <kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ink);">-</kbd> : speed up / slow down</div>
+                <!-- Voice Selection -->
+                <div class="mb-3">
+                    <label for="voice-select" class="form-label fw-bold">Voice selection</label>
+                    <select id="voice-select" class="accessed-select" aria-label="Select text to speech voice">
+                        <option value="">Detecting available voices...</option>
+                    </select>
+                </div>
+
+                <!-- Speed Slider -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="speed-slider" class="form-label fw-bold mb-0">Speed</label>
+                        <span id="speed-label" class="pill-chip pill-chip-mustard py-0 px-2">1.0×</span>
+                    </div>
+                    <input type="range" class="form-range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" oninput="updateSpeed(this.value)" style="accent-color: #F95D14;" aria-label="Speech speed" />
+                    <div class="d-flex justify-content-between text-muted fw-semibold" style="font-size: 0.75rem;">
+                        <span>0.5×</span>
+                        <span>1.0×</span>
+                        <span>1.5×</span>
+                        <span>2.0×</span>
+                    </div>
+                </div>
+
+                <!-- Pitch Slider -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="pitch-slider" class="form-label fw-bold mb-0">Pitch</label>
+                        <span id="pitch-label" class="pill-chip pill-chip-sage py-0 px-2">1.0</span>
+                    </div>
+                    <input type="range" class="form-range" id="pitch-slider" min="0.5" max="1.5" step="0.1" value="1.0" oninput="updatePitch(this.value)" style="accent-color: #7C3AED;" aria-label="Speech pitch" />
+                </div>
+
+                <!-- Shortcut Hints Box -->
+                <div class="p-3" style="background: #FFF9F0; border: 1px solid #F2E2CE; border-radius: 16px;">
+                    <div class="fw-bold mb-2 font-headline" style="font-size: 0.88rem;"><i class="bi bi-keyboard me-1" aria-hidden="true"></i> Keyboard Shortcuts</div>
+                    <div class="d-flex flex-column gap-1" style="font-size: 0.8rem;">
+                        <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px;">Space</kbd> : play / pause</div>
+                        <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px;">←</kbd> <kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px;">→</kbd> : previous / next sentence</div>
+                        <div><kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px;">+</kbd> <kbd style="background: var(--ink); color: #FFF; border-radius: 6px; padding: 2px 8px;">-</kbd> : speed up / slow down</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -127,11 +134,11 @@
 @section Styles {
     <style>
         .tts-sentence.active-sentence {
-            background-color: var(--mustard) !important;
+            background-color: #FFE082 !important;
             color: var(--ink) !important;
-            outline: 3px solid var(--ink) !important;
-            box-shadow: 3px 3px 0 var(--ink) !important;
-            border-radius: 6px;
+            outline: 2px solid #F95D14 !important;
+            box-shadow: 0 4px 12px rgba(249, 93, 20, 0.25) !important;
+            border-radius: 8px;
         }
         body.theme-high-contrast .tts-sentence.active-sentence {
             background-color: #FFD700 !important;
@@ -146,11 +153,12 @@
         const sentences = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Sentences));
         let currentIndex = 0;
         let isSpeaking = false;
+        let isPaused = false;
         let speechRate = @Model.Speed;
         let speechPitch = 1.0;
         let selectedVoice = null;
+        window.__readerUtterance = null;
 
-        // Load voices
         function populateVoices() {
             if (!('speechSynthesis' in window)) return;
             const voices = window.speechSynthesis.getVoices();
@@ -161,7 +169,7 @@
                 const opt = document.createElement('option');
                 opt.value = index;
                 opt.textContent = `${v.name} (${v.lang})${v.default ? ' [Default]' : ''}`;
-                if (v.lang.includes('en') && (v.name.includes('India') || v.name.includes('Aria') || v.default)) {
+                if (v.lang.includes('en') && (v.name.includes('India') || v.name.includes('Aria') || v.name.includes('Samantha') || v.default)) {
                     opt.selected = true;
                     selectedVoice = v;
                 }
@@ -181,7 +189,7 @@
         document.getElementById('voice-select').addEventListener('change', function() {
             const voices = window.speechSynthesis.getVoices();
             selectedVoice = voices[this.value];
-            if (isSpeaking) {
+            if (isSpeaking && !isPaused) {
                 speakSentence(currentIndex);
             }
         });
@@ -202,6 +210,7 @@
                 return;
             }
 
+            isPaused = false;
             window.speechSynthesis.cancel();
 
             if (index < 0 || index >= sentences.length) {
@@ -218,31 +227,50 @@
             utterance.rate = speechRate;
             utterance.pitch = speechPitch;
             if (selectedVoice) utterance.voice = selectedVoice;
+            window.__readerUtterance = utterance;
 
             utterance.onend = function() {
-                if (isSpeaking && currentIndex + 1 < sentences.length) {
+                if (isSpeaking && !isPaused && currentIndex + 1 < sentences.length) {
                     speakSentence(currentIndex + 1);
-                } else {
+                } else if (!isPaused) {
                     isSpeaking = false;
                     updatePlayPauseIcon();
                 }
             };
 
             utterance.onerror = function() {
-                isSpeaking = false;
-                updatePlayPauseIcon();
+                if (!isPaused) {
+                    isSpeaking = false;
+                    updatePlayPauseIcon();
+                }
             };
 
-            window.speechSynthesis.speak(utterance);
             isSpeaking = true;
             updatePlayPauseIcon();
+            window.speechSynthesis.speak(utterance);
         }
 
         function togglePlayPause() {
-            if (isSpeaking) {
-                window.speechSynthesis.cancel();
+            if (!('speechSynthesis' in window)) return;
+
+            if (isSpeaking && !isPaused) {
+                isPaused = true;
                 isSpeaking = false;
+                if (typeof window.speechSynthesis.pause === 'function') {
+                    window.speechSynthesis.pause();
+                } else {
+                    window.speechSynthesis.cancel();
+                }
                 updatePlayPauseIcon();
+            } else if (isPaused) {
+                isPaused = false;
+                isSpeaking = true;
+                updatePlayPauseIcon();
+                if (window.speechSynthesis.paused && typeof window.speechSynthesis.resume === 'function') {
+                    window.speechSynthesis.resume();
+                } else {
+                    speakSentence(currentIndex);
+                }
             } else {
                 speakSentence(currentIndex);
             }
@@ -263,6 +291,7 @@
         function stopSpeech() {
             window.speechSynthesis.cancel();
             isSpeaking = false;
+            isPaused = false;
             currentIndex = 0;
             highlightSentence(0);
             updatePlayPauseIcon();
@@ -275,23 +304,27 @@
         function updateSpeed(val) {
             speechRate = parseFloat(val);
             document.getElementById('speed-label').innerText = val + '×';
-            if (isSpeaking) speakSentence(currentIndex);
+            if (isSpeaking && !isPaused) speakSentence(currentIndex);
         }
 
         function updatePitch(val) {
             speechPitch = parseFloat(val);
             document.getElementById('pitch-label').innerText = val;
-            if (isSpeaking) speakSentence(currentIndex);
+            if (isSpeaking && !isPaused) speakSentence(currentIndex);
         }
 
         function updatePlayPauseIcon() {
+            const btn = document.getElementById('btn-play-pause');
             const icon = document.getElementById('icon-play-pause');
             if (icon) {
-                icon.className = isSpeaking ? 'bi bi-pause-fill fs-2' : 'bi bi-play-fill fs-2';
+                icon.className = (isSpeaking && !isPaused) ? 'bi bi-pause-fill fs-2' : 'bi bi-play-fill fs-2';
+            }
+            if (btn) {
+                btn.setAttribute('aria-label', (isSpeaking && !isPaused) ? 'Pause speech' : (isPaused ? 'Resume speech' : 'Play speech'));
+                btn.setAttribute('title', (isSpeaking && !isPaused) ? 'Pause (Space)' : (isPaused ? 'Resume (Space)' : 'Play (Space)'));
             }
         }
 
-        // Global shortcuts for TTS
         document.addEventListener('keydown', function(e) {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
 

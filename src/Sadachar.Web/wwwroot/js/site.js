@@ -1,12 +1,13 @@
 /**
- * AccessEd — Retro Fuzzy UI Engine
- * Enhanced accessibility controls, TTS reader shortcuts, avatar interactions, and responsive layouts
+ * AccessEd — Warm Sunny / Royal Purple Soft-UI Engine
+ * Accessibility controls, real Web Speech API TTS widgets, avatar dynamics, and keyboard shortcuts
  */
 
 (function () {
     'use strict';
 
-    // Initialize Retro Fuzzy Enhancements
+    window.__activeTtsUtterance = null;
+
     document.addEventListener('DOMContentLoaded', () => {
         initThemeAndAccessibility();
         initAudioPlayerWidgets();
@@ -20,13 +21,12 @@
      */
     function initThemeAndAccessibility() {
         const storedTheme = localStorage.getItem('accessed_theme') || 'paper';
-        const storedFont = localStorage.getItem('accessed_font') || 'default';
+        const storedFont = localStorage.getItem('accessed_font') || localStorage.getItem('accessed_typeface') || 'default';
         const storedSize = localStorage.getItem('accessed_font_size') || '100';
         const reduceMotion = localStorage.getItem('accessed_reduce_motion') === 'true';
 
         applyAccessibility(storedTheme, storedFont, storedSize, reduceMotion);
 
-        // Listen for system preference changes
         if (window.matchMedia) {
             window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
                 if (!localStorage.getItem('accessed_reduce_motion')) {
@@ -37,9 +37,13 @@
     }
 
     window.applyAccessibility = function (theme, font, size, reduceMotion) {
-        document.body.classList.remove('theme-high-contrast', 'theme-paper', 'theme-dark');
+        document.body.classList.remove('theme-high-contrast', 'theme-paper', 'theme-light', 'theme-dark', 'theme-violet');
         if (theme === 'high-contrast') {
             document.body.classList.add('theme-high-contrast');
+        } else if (theme === 'violet') {
+            document.body.classList.add('theme-violet');
+        } else if (theme === 'light') {
+            document.body.classList.add('theme-light');
         } else {
             document.body.classList.add('theme-paper');
         }
@@ -61,60 +65,222 @@
     };
 
     /**
-     * Accessible Audio Narration Widgets
+     * Pick a natural English voice when available
+     */
+    function pickPreferredVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return (
+            voices.find(v => v.lang && v.lang.toLowerCase().includes('en') && (v.name.includes('India') || v.name.includes('Aria') || v.name.includes('Samantha') || v.default)) ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+            voices[0] ||
+            null
+        );
+    }
+
+    /**
+     * Accessible Audio Narration Widgets (Real Web Speech API with Play/Pause/Resume/Stop symbols)
      */
     function initAudioPlayerWidgets() {
+        const hasSpeech = 'speechSynthesis' in window;
+        if (hasSpeech && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => { /* preload system voices */ };
+        }
+
         document.querySelectorAll('.retro-audio-player').forEach(player => {
             const playBtn = player.querySelector('.audio-play-btn');
-            const playLabel = player.querySelector('.play-label');
-            const icon = playBtn?.querySelector('i');
+            const stopBtn = player.querySelector('.audio-stop-btn');
+            const speedBtn = player.querySelector('.audio-speed-btn');
+            const playIcon = playBtn?.querySelector('i');
             const seek = player.querySelector('input[type="range"]');
+            const statusSpan = player.querySelector('.audio-status-label');
 
             if (!playBtn) return;
 
+            const speeds = [1.0, 1.25, 1.5, 2.0, 0.75];
+            let speedIdx = 0;
+            let rate = 1.0;
+
             let isPlaying = false;
-            let timer = null;
+            let isPaused = false;
+            let sentences = [];
+            let currentIdx = 0;
+            let simTimer = null;
+
+            function resolveSourceText() {
+                const targetSel = player.getAttribute('data-tts-target');
+                if (targetSel) {
+                    const targetEl = document.querySelector(targetSel);
+                    if (targetEl && targetEl.innerText.trim()) return targetEl.innerText.trim();
+                }
+
+                // Look inside closest card for .lesson-content or paragraph text
+                const parentCard = player.closest('.retro-card, .accessed-card, main');
+                const lessonEl = parentCard?.querySelector('.lesson-content');
+                if (lessonEl && lessonEl.innerText.trim()) return lessonEl.innerText.trim();
+
+                const explicitText = player.getAttribute('data-tts-text');
+                if (explicitText && explicitText.trim()) return explicitText.trim();
+
+                const fallbackParagraph = parentCard?.querySelector('p');
+                if (fallbackParagraph && fallbackParagraph.innerText.trim()) return fallbackParagraph.innerText.trim();
+
+                return 'Accessible audio narration ready.';
+            }
+
+            function buildSentences() {
+                const raw = resolveSourceText();
+                const split = raw
+                    .split(/(?<=[.!?])\s+/)
+                    .map(s => s.trim())
+                    .filter(Boolean);
+                sentences = split.length > 0 ? split : [raw];
+            }
+
+            function setButtonState(playing, paused) {
+                isPlaying = playing;
+                isPaused = paused;
+                playBtn.setAttribute('data-playing', playing ? 'true' : 'false');
+
+                if (playing && !paused) {
+                    if (playIcon) playIcon.className = 'bi bi-pause-fill fs-5';
+                    playBtn.setAttribute('aria-label', 'Pause narration');
+                    playBtn.setAttribute('title', 'Pause');
+                    if (statusSpan) statusSpan.textContent = `${currentIdx + 1}/${sentences.length}`;
+                } else if (paused) {
+                    if (playIcon) playIcon.className = 'bi bi-play-fill fs-5';
+                    playBtn.setAttribute('aria-label', 'Resume narration');
+                    playBtn.setAttribute('title', 'Resume');
+                    if (statusSpan) statusSpan.textContent = `⏸ ${currentIdx + 1}/${sentences.length}`;
+                } else {
+                    if (playIcon) playIcon.className = 'bi bi-play-fill fs-5';
+                    playBtn.setAttribute('aria-label', 'Play narration');
+                    playBtn.setAttribute('title', 'Play');
+                }
+            }
+
+            function updateProgressUI() {
+                if (!seek || sentences.length === 0) return;
+                const pct = Math.min(100, Math.round(((currentIdx + 1) / sentences.length) * 100));
+                seek.value = String(isPlaying || isPaused ? pct : 0);
+            }
+
+            function speakFrom(index) {
+                if (!sentences.length) buildSentences();
+                if (index < 0) index = 0;
+                if (index >= sentences.length) {
+                    resetPlayback();
+                    return;
+                }
+
+                currentIdx = index;
+                updateProgressUI();
+
+                if (!hasSpeech) {
+                    // Fallback simulation when SpeechSynthesis is unavailable
+                    clearInterval(simTimer);
+                    setButtonState(true, false);
+                    simTimer = setInterval(() => {
+                        if (currentIdx + 1 < sentences.length) {
+                            currentIdx++;
+                            updateProgressUI();
+                        } else {
+                            resetPlayback();
+                        }
+                    }, Math.max(1200, Math.round(2500 / rate)));
+                    return;
+                }
+
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(sentences[currentIdx]);
+                utterance.rate = rate;
+                utterance.pitch = 1.0;
+                const voice = pickPreferredVoice();
+                if (voice) utterance.voice = voice;
+
+                window.__activeTtsUtterance = utterance;
+
+                utterance.onend = () => {
+                    if (isPlaying && !isPaused) {
+                        if (currentIdx + 1 < sentences.length) {
+                            speakFrom(currentIdx + 1);
+                        } else {
+                            resetPlayback();
+                        }
+                    }
+                };
+
+                utterance.onerror = () => {
+                    if (isPlaying && !isPaused) {
+                        setButtonState(false, false);
+                    }
+                };
+
+                setButtonState(true, false);
+                window.speechSynthesis.speak(utterance);
+            }
+
+            function resetPlayback() {
+                clearInterval(simTimer);
+                if (hasSpeech) window.speechSynthesis.cancel();
+                currentIdx = 0;
+                setButtonState(false, false);
+                if (seek) seek.value = '0';
+                if (statusSpan) statusSpan.textContent = player.getAttribute('data-duration') || 'Ready';
+            }
 
             playBtn.addEventListener('click', () => {
-                isPlaying = !isPlaying;
-                playBtn.setAttribute('data-playing', isPlaying ? 'true' : 'false');
-                playBtn.setAttribute('aria-label', isPlaying ? 'Pause narration' : 'Play narration');
-
-                if (isPlaying) {
-                    if (icon) {
-                        icon.classList.remove('bi-play-fill');
-                        icon.classList.add('bi-pause-fill');
+                buildSentences();
+                if (!isPlaying && !isPaused) {
+                    speakFrom(currentIdx);
+                } else if (isPlaying && !isPaused) {
+                    if (hasSpeech && typeof window.speechSynthesis.pause === 'function') {
+                        window.speechSynthesis.pause();
+                    } else {
+                        clearInterval(simTimer);
                     }
-                    if (playLabel) playLabel.textContent = 'Pause';
-
-                    // Simulate progress if no audio element is attached
-                    timer = setInterval(() => {
-                        if (seek && parseInt(seek.value, 10) < 100) {
-                            seek.value = parseInt(seek.value, 10) + 1;
-                        } else if (seek) {
-                            clearInterval(timer);
-                            isPlaying = false;
-                            if (icon) {
-                                icon.classList.remove('bi-pause-fill');
-                                icon.classList.add('bi-play-fill');
-                            }
-                            if (playLabel) playLabel.textContent = 'Play';
-                        }
-                    }, 800);
-                } else {
-                    if (timer) clearInterval(timer);
-                    if (icon) {
-                        icon.classList.remove('bi-pause-fill');
-                        icon.classList.add('bi-play-fill');
+                    setButtonState(false, true);
+                } else if (isPaused) {
+                    if (hasSpeech && window.speechSynthesis.paused && typeof window.speechSynthesis.resume === 'function') {
+                        setButtonState(true, false);
+                        window.speechSynthesis.resume();
+                    } else {
+                        speakFrom(currentIdx);
                     }
-                    if (playLabel) playLabel.textContent = 'Play';
                 }
             });
+
+            if (stopBtn) {
+                stopBtn.addEventListener('click', resetPlayback);
+            }
+
+            if (seek) {
+                seek.addEventListener('change', () => {
+                    buildSentences();
+                    const pct = parseInt(seek.value, 10) || 0;
+                    const idx = Math.min(sentences.length - 1, Math.floor((pct / 100) * sentences.length));
+                    currentIdx = idx;
+                    if (isPlaying || isPaused) {
+                        speakFrom(currentIdx);
+                    }
+                });
+            }
+
+            if (speedBtn) {
+                speedBtn.addEventListener('click', () => {
+                    speedIdx = (speedIdx + 1) % speeds.length;
+                    rate = speeds[speedIdx];
+                    speedBtn.textContent = `${rate}x`;
+                    if (isPlaying && !isPaused) {
+                        speakFrom(currentIdx);
+                    }
+                });
+            }
         });
     }
 
     /**
-     * Subtle bounce for Retro Avatars on focus / click
+     * Subtle hover dynamics for Retro Avatars
      */
     function initAvatarAnimations() {
         document.querySelectorAll('.retro-avatar').forEach(avatar => {
@@ -142,13 +308,17 @@
     }
 
     /**
-     * Global WCAG Keyboard Shortcuts:
-     * Alt + 1: Skip to content
-     * Alt + A: Open Accessibility Settings
-     * Alt + R: Open TTS Reader
+     * Global WCAG & Workspace Keyboard Shortcuts
      */
     function initKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                const search = document.getElementById('topbar-search') || document.getElementById('resource-search');
+                if (search) {
+                    e.preventDefault();
+                    search.focus();
+                }
+            }
             if (e.altKey && (e.key === 'a' || e.key === 'A')) {
                 window.location.href = '/Accessibility';
             }

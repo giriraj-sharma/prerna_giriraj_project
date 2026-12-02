@@ -4,17 +4,17 @@
 }
 
 <!-- Hero Section -->
-<section class="py-5 halftone-bg" style="border-bottom: 3px solid var(--ink); position: relative;">
+<section class="py-5 warm-hero-bg" style="border-bottom: 1px solid #EFE2D2; position: relative;">
     <div class="container-xl">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <span class="pill-chip pill-chip-teal mb-3">
                     <i class="bi bi-shield-check" aria-hidden="true"></i> Built around WCAG 2.2 AA principles
                 </span>
-                <h1 class="display-4 fw-black mb-3 font-headline" style="color: var(--ink); line-height: 1.15;">
+                <h1 class="display-4 fw-bold mb-3 font-headline" style="color: var(--ink); line-height: 1.15;">
                     Education that <span class="retro-accent">adapts</span> to every learner.
                 </h1>
-                <p class="lead mb-4" style="color: var(--muted); font-size: 1.15rem; line-height: 1.625;">
+                <p class="lead mb-4" style="color: var(--ink-soft); font-size: 1.12rem; line-height: 1.65;">
                     AccessEd brings accessible learning resources, assistive speech tools, and transparent statutory compliance together for specially-abled students and inclusive institutions.
                 </p>
                 <div class="d-flex flex-wrap gap-3 mb-5">
@@ -35,28 +35,30 @@
                     }
                 </div>
 
-                <!-- 3 Retro Stat Cards Row -->
-                <div class="row g-3 pt-3" style="border-top: 3px solid var(--ink);">
-                    <div class="col-4">
-                        <div class="font-headline fs-2 fw-black" style="color: var(--rust);">4</div>
-                        <div class="text-muted fw-bold" style="font-size: 0.82rem;">Needs supported</div>
-                    </div>
-                    <div class="col-4">
-                        <div class="font-headline fs-2 fw-black" style="color: var(--teal);">3</div>
-                        <div class="text-muted fw-bold" style="font-size: 0.82rem;">Role workspaces</div>
-                    </div>
-                    <div class="col-4">
-                        <div class="font-headline fs-2 fw-black" style="color: var(--mustard);">100%</div>
-                        <div class="text-muted fw-bold" style="font-size: 0.82rem;">WCAG 2.2 compliant</div>
+                <!-- Unified 3 Metrics Strip -->
+                <div class="unified-metrics-bar">
+                    <div class="row g-2 text-center">
+                        <div class="col-4 unified-metric-cell py-1">
+                            <div class="font-headline fs-2 fw-bold" style="color: #F95D14;">6</div>
+                            <div class="text-muted fw-semibold" style="font-size: 0.82rem;">Access profiles</div>
+                        </div>
+                        <div class="col-4 unified-metric-cell py-1">
+                            <div class="font-headline fs-2 fw-bold" style="color: #059669;">3</div>
+                            <div class="text-muted fw-semibold" style="font-size: 0.82rem;">Role workspaces</div>
+                        </div>
+                        <div class="col-4 unified-metric-cell py-1">
+                            <div class="font-headline fs-2 fw-bold" style="color: #7C3AED;">100%</div>
+                            <div class="text-muted fw-semibold" style="font-size: 0.82rem;">WCAG 2.2 AA ready</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Hero Art with Painted Brush Blob & Fluffy Avatars Showcase -->
+            <!-- Hero Preview Card -->
             <div class="col-lg-6">
-                <div class="retro-card p-4" style="background: var(--paper-card); position: relative;">
-                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 3px solid var(--ink);">
-                        <div class="d-flex gap-2">
+                <div class="retro-card p-4 mb-0">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EFE2D2;">
+                        <div class="d-flex flex-wrap gap-2">
                             <span class="pill-chip pill-chip-sky"><i class="bi bi-volume-up" aria-hidden="true"></i> TTS active</span>
                             <span class="pill-chip pill-chip-teal"><i class="bi bi-badge-cc" aria-hidden="true"></i> Captions on</span>
                         </div>
@@ -64,35 +66,35 @@
                     </div>
 
                     <!-- Avatars Showcase Grid inside Hero -->
-                    <div class="d-flex justify-content-around align-items-center py-3 mb-3" style="background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink);">
-                        <div class="text-center brush-blob brush-blob-sage" style="width: 70px; height: 70px;" title="Lumo (Low Vision)">
-                            <div style="width: 58px; height: 58px; margin: 0 auto;">
-                                @await Html.PartialAsync("_Avatar", "Lumo")
+                    <div class="d-flex justify-content-around align-items-center py-3 px-2 mb-4" style="background: #FFF8EE; border: 1px solid #F2E2CE; border-radius: 18px;">
+                        <div class="text-center" title="Lumo (Low Vision)">
+                            <div class="brush-blob brush-blob-sage" style="width: 62px; height: 62px; margin: 0 auto;">
+                                <div style="width: 50px; height: 50px;">@await Html.PartialAsync("_Avatar", "Lumo")</div>
                             </div>
-                            <span class="fw-bold d-block mt-1" style="font-size: 0.72rem;">Lumo</span>
+                            <span class="fw-bold d-block mt-1" style="font-size: 0.75rem;">Lumo</span>
                         </div>
-                        <div class="text-center brush-blob brush-blob-coral" style="width: 70px; height: 70px;" title="Roly (Mobility)">
-                            <div style="width: 58px; height: 58px; margin: 0 auto;">
-                                @await Html.PartialAsync("_Avatar", "Roly")
+                        <div class="text-center" title="Roly (Mobility)">
+                            <div class="brush-blob brush-blob-coral" style="width: 62px; height: 62px; margin: 0 auto;">
+                                <div style="width: 50px; height: 50px;">@await Html.PartialAsync("_Avatar", "Roly")</div>
                             </div>
-                            <span class="fw-bold d-block mt-1" style="font-size: 0.72rem;">Roly</span>
+                            <span class="fw-bold d-block mt-1" style="font-size: 0.75rem;">Roly</span>
                         </div>
-                        <div class="text-center brush-blob brush-blob-mustard" style="width: 70px; height: 70px;" title="Dot (Dyslexia)">
-                            <div style="width: 58px; height: 58px; margin: 0 auto;">
-                                @await Html.PartialAsync("_Avatar", "Dot")
+                        <div class="text-center" title="Dot (Dyslexia)">
+                            <div class="brush-blob brush-blob-mustard" style="width: 62px; height: 62px; margin: 0 auto;">
+                                <div style="width: 50px; height: 50px;">@await Html.PartialAsync("_Avatar", "Dot")</div>
                             </div>
-                            <span class="fw-bold d-block mt-1" style="font-size: 0.72rem;">Dot</span>
+                            <span class="fw-bold d-block mt-1" style="font-size: 0.75rem;">Dot</span>
                         </div>
-                        <div class="text-center brush-blob brush-blob-teal" style="width: 70px; height: 70px;" title="Brailly (Blind)">
-                            <div style="width: 58px; height: 58px; margin: 0 auto;">
-                                @await Html.PartialAsync("_Avatar", "Brailly")
+                        <div class="text-center" title="Brailly (Blind)">
+                            <div class="brush-blob brush-blob-teal" style="width: 62px; height: 62px; margin: 0 auto;">
+                                <div style="width: 50px; height: 50px;">@await Html.PartialAsync("_Avatar", "Brailly")</div>
                             </div>
-                            <span class="fw-bold d-block mt-1" style="font-size: 0.72rem;">Brailly</span>
+                            <span class="fw-bold d-block mt-1" style="font-size: 0.75rem;">Brailly</span>
                         </div>
                     </div>
 
-                    <h2 class="fs-4 fw-black mb-2 font-headline">Linked Lists: Head Insertion</h2>
-                    <p class="mb-4" style="line-height: 1.625; font-size: 0.98rem;">
+                    <h2 class="fs-4 fw-bold mb-2 font-headline">Linked Lists: Head Insertion</h2>
+                    <p class="mb-4" style="line-height: 1.65; font-size: 0.96rem;">
                         A node stores data and a pointer to the next node. To insert at the head,
                         <mark class="tts-sentence active-sentence" style="padding: 2px 8px;">create a new node and point it to the old head.</mark>
                         Then update the head pointer.
@@ -106,73 +108,195 @@
     </div>
 </section>
 
-<!-- 3 Feature Pillars -->
-<section id="features" class="py-5">
+<!-- 1. Features Section -->
+<section id="features" class="py-5" style="border-bottom: 1px solid #EFE2D2;">
     <div class="container-xl">
         <div class="text-center mb-5">
-            <span class="pill-chip pill-chip-mustard mb-2">Core Pillars</span>
-            <h2 class="display-6 fw-black font-headline">Designed for access from the ground up</h2>
+            <span class="pill-chip pill-chip-mustard mb-2">Features & Assistive Tools</span>
+            <h2 class="display-6 fw-bold font-headline">Designed for access from the <span class="retro-accent">ground</span> up</h2>
+            <p class="text-muted mx-auto mt-2" style="max-width: 640px;">
+                Every feature adapts to blind, low-vision, deaf, wheelchair, dyslexic, and neurodivergent learners with persistent preferences across devices.
+            </p>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mb-4">
             <div class="col-md-4">
-                <div class="retro-card h-100">
-                    <div class="brush-blob brush-blob-mustard mb-3" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
-                        <div style="width: 50px; height: 50px;">
-                            @await Html.PartialAsync("_Avatar", "Dot")
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="brush-blob brush-blob-mustard mb-3" style="width: 60px; height: 60px;">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Dot")</div>
                         </div>
+                        <h3 class="fs-4 fw-bold mb-2 font-headline">Adaptive reading</h3>
+                        <p class="text-muted mb-3" style="line-height: 1.6;">
+                            Font scaling (100%–160%), line spacing, high-contrast black & gold mode, and dyslexia typography (Lexend) saved to your profile.
+                        </p>
                     </div>
-                    <h3 class="fs-4 fw-black mb-2 font-headline">Adaptive reading</h3>
-                    <p class="text-muted mb-0" style="line-height: 1.6;">
-                        Font scaling, spacing, high-contrast themes and dyslexia typography (Lexend) that remember each learner across devices.
-                    </p>
+                    <a asp-controller="Account" asp-action="Login" class="fw-bold text-decoration-none" style="color: var(--rust);">
+                        Customize reading settings <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="retro-card h-100">
-                    <div class="brush-blob brush-blob-rust mb-3" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
-                        <div style="width: 50px; height: 50px;">
-                            @await Html.PartialAsync("_Avatar", "Echo")
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="brush-blob brush-blob-rust mb-3" style="width: 60px; height: 60px;">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Echo")</div>
                         </div>
+                        <h3 class="fs-4 fw-bold mb-2 font-headline">Listen & caption</h3>
+                        <p class="text-muted mb-3" style="line-height: 1.6;">
+                            Web Speech TTS reader with sentence-by-sentence highlighting, adjustable speed/pitch, captioned transcripts, and keyboard shortcuts.
+                        </p>
                     </div>
-                    <h3 class="fs-4 fw-black mb-2 font-headline">Listen & caption</h3>
-                    <p class="text-muted mb-0" style="line-height: 1.6;">
-                        Text-to-speech with sentence highlighting, captioned video transcripts, speed adjustments, and instant keyboard shortcuts.
-                    </p>
+                    <a asp-controller="Resources" asp-action="Reader" class="fw-bold text-decoration-none" style="color: var(--rust);">
+                        Try interactive TTS reader <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="retro-card h-100">
-                    <div class="brush-blob brush-blob-teal mb-3" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
-                        <div style="width: 50px; height: 50px;">
-                            @await Html.PartialAsync("_Avatar", "Pip")
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="brush-blob brush-blob-teal mb-3" style="width: 60px; height: 60px;">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Roly")</div>
                         </div>
+                        <h3 class="fs-4 fw-bold mb-2 font-headline">Governed support</h3>
+                        <p class="text-muted mb-3" style="line-height: 1.6;">
+                            Report physical or digital barriers, submit confidential DPDP-protected requests, and track mandatory 72-hour SLA resolution.
+                        </p>
                     </div>
-                    <h3 class="fs-4 fw-black mb-2 font-headline">Governed support</h3>
-                    <p class="text-muted mb-0" style="line-height: 1.6;">
-                        Complaints, barrier reports, audits and statutory compliance tracked with clear ownership, confidential submissions, and 72h SLA.
-                    </p>
+                    <a asp-controller="Account" asp-action="Login" class="fw-bold text-decoration-none" style="color: var(--rust);">
+                        Open support portal <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-format Library Highlight Strip -->
+        <div class="retro-card p-4 mb-0">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <span class="pill-chip pill-chip-sky mb-2"><i class="bi bi-collection-play" aria-hidden="true"></i> Multi-Format Library</span>
+                    <h3 class="fs-4 fw-bold font-headline mb-1">Every course module in 5+ accessible formats</h3>
+                    <p class="text-muted mb-0">Filter by Audio, Captioned Video, Braille-Ready (.BRF), Large Print, Sign Video, or Easy-Read.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Resources" asp-action="Index" asp-route-format="Audio" class="btn-retro-secondary py-2 px-3" style="font-size: 0.88rem;">Audio</a>
+                    <a asp-controller="Resources" asp-action="Index" asp-route-format="Braille-ready" class="btn-retro-secondary py-2 px-3" style="font-size: 0.88rem;">Braille</a>
+                    <a asp-controller="Resources" asp-action="Index" class="btn-retro-primary py-2 px-4" style="font-size: 0.9rem;">
+                        Browse Library <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Compliance & Institutions Banner -->
-<section id="compliance" class="py-5" style="background: var(--paper-card); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);">
+<!-- 2. Statutory Compliance Section -->
+<section id="compliance" class="py-5" style="background: rgba(255, 255, 255, 0.72); border-bottom: 1px solid #EFE2D2;">
     <div class="container-xl">
-        <div class="row align-items-center g-4">
+        <div class="row align-items-center g-4 mb-4">
             <div class="col-lg-8">
                 <span class="pill-chip pill-chip-teal mb-2">Statutory Compliance</span>
-                <h2 class="fs-2 fw-black mb-2 font-headline">Aligned with WCAG 2.2 AA & RPwD Act 2016</h2>
-                <p class="text-muted mb-0" style="line-height: 1.6;">
-                    Educational institutions get an autonomous governance engine that monitors learning resources, computes contrast scores, tracks barrier resolution within 72 hours, and pseudonymizes user data in compliance with DPDP Act 2023.
+                <h2 class="display-6 fw-bold mb-2 font-headline">Aligned with WCAG 2.2 AA & RPwD Act 2016</h2>
+                <p class="text-muted mb-0" style="line-height: 1.65;">
+                    Educational institutions receive an autonomous governance engine that audits learning resources, computes contrast compliance scores, enforces 72-hour barrier resolution SLAs, and pseudonymizes personal records under DPDP Act 2023.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a asp-controller="Resources" asp-action="Index" class="btn-retro-primary text-decoration-none">
                     Explore learning library <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                @await Html.PartialAsync("_StatCard", ("WCAG 2.2 AA", "91%", "Contrast, captions & keyboard checks", "bi-patch-check-fill", "teal"))
+            </div>
+            <div class="col-md-4">
+                @await Html.PartialAsync("_StatCard", ("RPwD SLA", "72 hrs", "Automated Ombudsman escalation", "bi-shield-check", "mustard"))
+            </div>
+            <div class="col-md-4">
+                @await Html.PartialAsync("_StatCard", ("DPDP Privacy", "Pseudonymized", "Confidential barrier reporting", "bi-lock-fill", "violet"))
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. For Institutions Section -->
+<section id="institutions" class="py-5">
+    <div class="container-xl">
+        <div class="text-center mb-5">
+            <span class="pill-chip pill-chip-coral mb-2">For Institutions</span>
+            <h2 class="display-6 fw-bold font-headline">Built for <span class="retro-accent">every</span> role on campus</h2>
+            <p class="text-muted mx-auto mt-2" style="max-width: 640px;">
+                Separate role-secured workspaces connect students, faculty authors, and institutional administrators into one accountable accessibility workflow.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Brailly")</div>
+                            <div>
+                                <span class="pill-chip pill-chip-teal py-0 px-2" style="font-size: 0.72rem;">Learners</span>
+                                <h3 class="fs-5 fw-bold font-headline mb-0">Student Workspace</h3>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            Personalized accessibility settings, multi-format downloads, live Web Speech TTS reader, and confidential barrier reporting.
+                        </p>
+                    </div>
+                    <a asp-controller="Account" asp-action="Login" class="btn-retro-secondary w-100">
+                        Sign in as Student <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Pip")</div>
+                            <div>
+                                <span class="pill-chip pill-chip-mustard py-0 px-2" style="font-size: 0.72rem;">Faculty</span>
+                                <h3 class="fs-5 fw-bold font-headline mb-0">Teacher Studio</h3>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            Course accessibility scoring, pre-flight upload checklists (alt-text, captions, headings, contrast), and accommodation queues.
+                        </p>
+                    </div>
+                    <a asp-controller="Account" asp-action="Login" class="btn-retro-secondary w-100">
+                        Sign in as Teacher <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="retro-card h-100 d-flex flex-column justify-content-between mb-0">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div style="width: 48px; height: 48px;">@await Html.PartialAsync("_Avatar", "Lumo")</div>
+                            <div>
+                                <span class="pill-chip pill-chip-rust py-0 px-2" style="font-size: 0.72rem;">Governance</span>
+                                <h3 class="fs-5 fw-bold font-headline mb-0">Admin & Ombudsman</h3>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            Department compliance audits, 3-column issue remediation Kanban board, immutable audit logs, and CSV statutory exports.
+                        </p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Account" asp-action="Login" class="btn-retro-primary flex-grow-1">
+                            Admin Portal
+                        </a>
+                        <a href="/swagger" class="btn-retro-secondary" title="Open Swagger API">
+                            API
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
